@@ -1,0 +1,60 @@
+{% extends "page-template.html" %}
+
+{% set pageName = "Search topics" %}
+
+{% block beforeContent %}
+  {{ backLink({
+    href: "/triage/who-needs-help",
+    text: "Back to categories"
+  }) }}
+{% endblock %}
+
+{% block pageContent %}
+  {% from "nhsuk/components/search-input/macro.njk" import searchInput %}
+
+  <h2 class="nhsuk-heading-m symptom-topic-heading" id="topic-heading">All topics ({{ topicCount }})</h2>
+  <p>Choose the one symptom that is bothering you most today.</p>
+
+  <form action="{{ pagePath }}" method="get" role="search">
+    {{ searchInput({
+      id: "topic-search",
+      name: "q",
+      value: searchTerm,
+      label: {
+        text: "Search topics",
+        classes: "nhsuk-u-visually-hidden"
+      },
+      button: {
+        ariaLabel: "Search topics"
+      }
+    }) }}
+  </form>
+
+  {% if searchTerm %}
+    <p><a href="{{ pagePath }}">Clear search</a></p>
+  {% endif %}
+
+  <p class="nhsuk-u-visually-hidden" id="topic-search-status" role="status" aria-live="polite"></p>
+
+  <div class="symptom-topic-results" id="topic-results" data-topic-results>
+    {% for group in topicGroups %}
+      <section class="symptom-topic-group" data-topic-group aria-labelledby="topic-group-{{ group.letter | lower }}" {% if not group.visible %}hidden{% endif %}>
+        <h3 class="nhsuk-heading-s" id="topic-group-{{ group.letter | lower }}">{{ group.letter }}</h3>
+        {% for topic in group.topics %}
+          <div class="symptom-topic-entry" data-topic-entry {% if not topic.visible %}hidden{% endif %}>
+            <a href="{{ topic.href }}">{{ topic.title }}</a>
+            {% for paragraph in topic.description %}
+              <p>{{ paragraph }}</p>
+            {% endfor %}
+          </div>
+        {% endfor %}
+      </section>
+    {% endfor %}
+    <p id="topic-no-results" {% if resultCount > 0 %}hidden{% endif %}>No topics match your search. Try another word.</p>
+  </div>
+
+  <div class="nhsuk-inset-text symptom-topic-help">
+    <p><strong>If you cannot find the right topic</strong></p>
+    <p>Try searching for a different word, or <a href="/triage/describe-symptoms">explain your problem instead</a>.</p>
+  </div>
+{% endblock %}

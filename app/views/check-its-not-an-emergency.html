@@ -1,0 +1,36 @@
+{% extends "page-template.html" %}
+
+{% set fullWidthPage = true %}
+{% set pinkBackgroundPage = true %}
+{% set noPageHeading = true %}
+{% set pageName = "Call 999 now for any of these:" %}
+
+{% block beforeContent %}
+{% endblock %}
+
+{% block pageIntro %}
+{% endblock %}
+
+{% block pageContent %}
+  <div class="emergency-check-callout">
+    <h1 class="nhsuk-heading-xl emergency-check-heading">Call 999 now for any of these:</h1>
+
+    <ul class="nhsuk-list nhsuk-list--bullet emergency-check-list">
+      <li><strong>signs of a heart attack</strong><br aria-hidden="true">chest pain, pressure, heaviness, tightness or squeezing across the chest</li>
+      <li><strong>signs of a stroke</strong><br aria-hidden="true">face dropping on one side, cannot hold both arms up, difficulty speaking</li>
+      <li><strong>sudden confusion (delirium)</strong><br aria-hidden="true">cannot be sure of own name or age</li>
+      <li><strong>suicide attempt</strong><br aria-hidden="true">by taking something or self-harming</li>
+      <li><strong>choking or gasping for breath</strong><br aria-hidden="true">severe difficulty breathing, not being able to get words out</li>
+      <li><strong>heavy bleeding</strong><br aria-hidden="true">spraying, pouring or enough to make a puddle</li>
+      <li><strong>severe injuries</strong><br aria-hidden="true">after a serious accident</li>
+      <li><strong>seizure (fit)</strong><br aria-hidden="true">shaking or jerking because of a fit, or unconscious (cannot be woken up)</li>
+      <li><strong>severe allergic reaction (anaphylaxis)</strong><br aria-hidden="true">sudden, rapid swelling of the lips, mouth, throat or tongue</li>
+      <li><strong>labour or childbirth</strong><br aria-hidden="true">waters breaking, more frequent intense cramps (contractions), baby coming, or just born</li>
+    </ul>
+    <p>British Sign Language (BSL) speakers can <a href="https://999bsl.co.uk/">make a video call to 999</a>.</p>
+    <p>Deaf people can use 18000 to contact 999 using text relay.</p>
+    <p>
+      <a class="nhsuk-button emergency-check-continue" role="button" href="/triage/who-needs-help">I have none of these</a>
+    </p>
+  </div>
+{% endblock %}

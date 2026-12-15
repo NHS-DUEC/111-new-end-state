@@ -14,6 +14,7 @@
 
 <!-- Edit the header -->
 <!-- Header code examples can be found at https://service-manual.nhs.uk/design-system/components/header -->
+ <body style="background-color:#fae9e8;">
 {% block header %}
   {{ header({
     service: {
@@ -22,6 +23,10 @@
     }
   }) }}
 {% endblock %}
+
+
+
+ 
 
 <!-- Edit the footer -->
 <!-- Footer code examples can be found at https://service-manual.nhs.uk/design-system/components/footer -->
@@ -38,6 +43,18 @@
           text: "Home"
         },
         {
+          href: "/new-homepage",
+          text: "New homepage"
+        },
+        {
+          href: "/new-homepage-cards",
+          text: "Card version"
+        },
+        {
+          href: "/triage/select-symptoms-v1",
+          text: "Saved symptom search version"
+        },
+        {
           href: "/prototype-admin/reset?returnPage=" + (currentPage | urlencode),
           text: "Reset data"
         }
@@ -52,3 +69,5 @@
   <script type="module" src="/javascripts/main.js"></script>
   {% block pageScripts %}{% endblock %}
 {% endblock %}
+
+</body>

@@ -1,0 +1,49 @@
+{% extends "page-template.html" %}
+
+{% set pageName = "Is there anything else you would like to tell us?" %}
+
+{% block beforeContent %}
+  {{ backLink({
+    href: backUrl or "/triage/symptom-summary/next",
+    text: "Back"
+  }) }}
+{% endblock %}
+
+{% block pageContent %}
+  {% from "nhsuk/components/button/macro.njk" import button %}
+  {% from "nhsuk/components/textarea/macro.njk" import textarea %}
+
+  <form action="/triage/check-symptoms/next" method="post">
+    {% for symptom in selectedSymptoms %}
+      <input type="hidden" name="_selectedSymptoms" value="{{ symptom.id }}">
+    {% endfor %}
+    {% for symptom in reportedSymptoms %}
+      <input type="hidden" name="_reportedSymptoms" value="{{ symptom }}">
+    {% endfor %}
+    {% if reportedContext %}
+      <input type="hidden" name="_reportedContext" value="{{ reportedContext }}">
+    {% endif %}
+
+    <p>For example, do you have any long term health conditions?</p>
+
+    {{ textarea({
+      id: "additional-information",
+      name: "_additionalInformation",
+      label: {
+        text: "Anything else you would like to tell us",
+        classes: "nhsuk-u-visually-hidden"
+      },
+      rows: 4
+    }) }}
+
+    <div class="check-symptoms__actions">
+      {{ button({
+        text: "Continue",
+        name: "_checkSymptomsAction",
+        value: "continue"
+      }) }}
+      <br>
+      <button class="nhsuk-button nhsuk-button--secondary" type="submit" name="_checkSymptomsAction" value="skip">Skip this question</button>
+    </div>
+  </form>
+{% endblock %}

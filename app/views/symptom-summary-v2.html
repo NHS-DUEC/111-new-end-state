@@ -1,0 +1,83 @@
+{% extends "page-template.html" %}
+
+{% set pageName = "Is this right?" %}
+
+{% block beforeContent %}
+  {{ backLink({
+    href: "/triage/describe-symptoms",
+    text: "Back"
+  }) }}
+{% endblock %}
+
+{% block pageContent %}
+  {% from "nhsuk/components/button/macro.njk" import button %}
+  {% from "nhsuk/components/inset-text/macro.njk" import insetText %}
+
+  <p class="nhsuk-body-m">We think you want to get:</p>
+
+  {% if helpWithText %}
+    {% set confirmationText = "Help with " + helpWithText %}
+  {% else %}
+    {% set confirmationText = "Help with difficulty sleeping and menopause" %}
+  {% endif %}
+
+  {{ insetText({
+    text: confirmationText,
+    classes: ""
+  }) }}
+
+  <form action="/triage/symptom-summary/next" method="post">
+    {% for topic in matchedTopics %}
+      <input type="hidden" name="_matchedTopics" value="{{ topic.id }}">
+    {% endfor %}
+    {% for symptom in symptomSummary.symptoms %}
+      <input type="hidden" name="_reportedSymptoms" value="{{ symptom.text }}">
+    {% endfor %}
+    {% if symptomSummary.context %}
+      <input type="hidden" name="_reportedContext" value="{{ symptomSummary.context }}">
+    {% endif %}
+    {{ button({ text: "Yes, that’s right", classes: "symptom-summary-confirmation__yes nhsuk-u-margin-bottom-5" }) }}
+  </form>
+
+  <p>
+    <a class="nhsuk-button nhsuk-button--secondary symptom-summary-confirmation__no" href="/triage/describe-symptoms">No, try again</a>
+  </p>
+
+  <section class="clinician-match-output" aria-labelledby="clinician-match-heading">
+    <h2 class="nhsuk-heading-m" id="clinician-match-heading">Prototype matching (for clinician review)</h2>
+    <p>This test output is not shown to patients in the intended experience. Matches need clinical review and are not a diagnosis or care recommendation.</p>
+
+    <h3 class="nhsuk-heading-s">A to Z topic matches</h3>
+    {% if matchedTopics.length %}
+      <ul>
+        {% for topic in matchedTopics %}
+          <li><a href="/triage/symptom-topic?topic={{ topic.id | urlencode }}">{{ topic.title }}</a></li>
+        {% endfor %}
+      </ul>
+    {% else %}
+      <p>No A to Z topics matched.</p>
+    {% endif %}
+
+    <h3 class="nhsuk-heading-s">Main problem matches</h3>
+    {% if matchedMainProblems.length %}
+      <ul>
+        {% for match in matchedMainProblems %}
+          <li><code>{{ match.code }}</code> | {{ match.term }}</li>
+        {% endfor %}
+      </ul>
+    {% else %}
+      <p>No main problem matches found.</p>
+    {% endif %}
+
+    <h3 class="nhsuk-heading-s">Significant findings matched</h3>
+    {% if matchedSignificantFindings.length %}
+      <ul>
+        {% for finding in matchedSignificantFindings %}
+          <li><code>{{ finding.code }}</code> | {{ finding.term }}</li>
+        {% endfor %}
+      </ul>
+    {% else %}
+      <p>No significant findings matched in this description.</p>
+    {% endif %}
+  </section>
+{% endblock %}

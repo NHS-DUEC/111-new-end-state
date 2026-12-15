@@ -1,0 +1,66 @@
+{% extends "page-template.html" %}
+
+{% set pageName = "Tell us about your problem" %}
+
+{% block beforeContent %}
+  {{ backLink({
+    href: backUrl or "/",
+    text: "Back"
+  }) }}
+{% endblock %}
+
+{% block pageContent %}
+  {% from "nhsuk/components/button/macro.njk" import button %}
+  {% from "nhsuk/components/error-summary/macro.njk" import errorSummary %}
+  {% from "nhsuk/components/textarea/macro.njk" import textarea %}
+
+  {% if descriptionError %}
+    {{ errorSummary({
+      titleText: "There is a problem",
+      errorList: [
+        {
+          text: "Enter a description of your symptoms or injury",
+          href: "#symptom-description"
+        }
+      ]
+    }) }}
+  {% endif %}
+
+  <form action="{{ summaryAction or '/triage/symptom-summary' }}" method="post">
+    <p>You can tell us what symptoms you have and what you think has caused them.</p>
+    <div class="symptom-description-field">
+      {{ textarea({
+        id: "symptom-description",
+        name: "_symptomDescription",
+        value: description,
+        label: {
+          text: "Tell us about your problem",
+          classes: "nhsuk-u-visually-hidden"
+        },
+        rows: 4,
+        errorMessage: {
+          text: "Enter a description of your symptoms or injury"
+        } if descriptionError else undefined
+      }) }}
+
+      <span class="symptom-description-listening" id="voice-input-indicator" role="status" aria-live="polite" hidden>
+        <span class="symptom-description-listening__dots" aria-hidden="true">
+          <span></span><span></span><span></span>
+        </span>
+        <span>Listening</span>
+      </span>
+      <button class="symptom-description-voice" type="button" id="voice-input-button" aria-label="Start voice input" hidden>
+        <svg class="nhsuk-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <path d="M12 3a3 3 0 0 0-3 3v5a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3Z"/>
+          <path d="M6 11a6 6 0 0 0 12 0M12 17v4m-4 0h8" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"/>
+        </svg>
+      </button>
+    </div>
+    <p id="voice-input-status" class="nhsuk-u-visually-hidden" role="status" aria-live="polite"></p>
+
+    {{ button({ text: "Next" }) }}
+
+    <p>You can also <a href="search-symptoms">search for the symptoms you want help with</a>.</p>
+
+  </form>
+{% endblock %}

@@ -1,0 +1,72 @@
+{% extends "page-template.html" %}
+
+{% set pageName = "Get help for your symptoms or injury" %}
+
+{% block pageIntro %}
+  <p class="nhsuk-lede">
+    Tell us about your symptoms or injury, or choose from a list, to find out what to do next.
+  </p>
+{% endblock %}
+
+{% block pageContent %}
+  {% from "nhsuk/components/textarea/macro.njk" import textarea %}
+  {% from "nhsuk/components/button/macro.njk" import button %}
+  {% from "nhsuk/components/error-summary/macro.njk" import errorSummary %}
+
+  {% if descriptionError %}
+    {{ errorSummary({
+      titleText: "There is a problem",
+      errorList: [
+        {
+          text: "Enter a description of your symptoms or injury",
+          href: "#symptom-description"
+        }
+      ]
+    }) }}
+  {% endif %}
+
+  <form action="/triage/describe-symptoms" method="post">
+    {{ textarea({
+      id: "symptom-description",
+      name: "_symptomDescription",
+      label: {
+        text: "Describe your symptoms or injury",
+        classes: "nhsuk-label--m"
+      },
+      hint: {
+        text: "For example, 'I have a sore throat and a temperature' or 'I hurt my ankle'."
+      },
+      rows: 4,
+      errorMessage: {
+        text: "Enter a description of your symptoms or injury"
+      } if descriptionError else undefined
+    }) }}
+
+    <p class="nhsuk-hint">You can type your answer or dictate it. Browser speech recognition is not available in every browser.</p>
+    <button class="nhsuk-button nhsuk-button--secondary" type="button" id="voice-input-button" hidden>Start voice input</button>
+    <p id="voice-input-status" class="nhsuk-hint" role="status" aria-live="polite"></p>
+
+    {{ button({ text: "Continue" }) }}
+  </form>
+
+  <p class="nhsuk-u-margin-top-4 nhsuk-u-margin-bottom-4"><strong>Or</strong></p>
+
+  <h2 class="nhsuk-heading-m">Select symptoms or injury</h2>
+  <p>If you would rather not describe what is wrong, choose from a list.</p>
+  <p><a class="nhsuk-button nhsuk-button--secondary" href="/triage/check-its-not-an-emergency">Choose from a list</a></p>
+
+  <div class="nhsuk-inset-text">
+    <p>111 online does not give a diagnosis. It can help you find out where to get the right care.</p>
+  </div>
+
+  <p>If you think someone's life is at risk, call 999.</p>
+  <p>NHS 111 online is available in England only.</p>
+
+  {% from "nhsuk/components/details/macro.njk" import details %}
+  {% call details({
+    summary: "How 111 online works"
+  }) %}
+    <p>Answer questions about your symptoms or injury. 111 online uses your answers to tell you what to do next and where to get help.</p>
+    <p>It does not give a diagnosis. If you think someone's life is at risk, call 999.</p>
+  {% endcall %}
+{% endblock %}

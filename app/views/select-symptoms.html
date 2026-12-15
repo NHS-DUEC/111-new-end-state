@@ -1,0 +1,96 @@
+{% extends "page-template.html" %}
+
+{% set pageName = "Select the symptoms that are bothering you the most" %}
+{% set noPageHeading = true %}
+
+{% block beforeContent %}
+  {{ backLink({
+    href: "/triage/search-symptoms",
+    text: "Back to symptom search"
+  }) }}
+{% endblock %}
+
+{% block pageContent %}
+  {% from "nhsuk/components/button/macro.njk" import button %}
+  {% from "nhsuk/components/error-summary/macro.njk" import errorSummary %}
+  {% from "nhsuk/components/search-input/macro.njk" import searchInput %}
+
+  {% if selectionError %}
+    {{ errorSummary({
+      titleText: "There is a problem",
+      errorList: [
+        {
+          text: "Select at least one symptom",
+          href: "#symptom-group-a"
+        }
+      ]
+    }) }}
+  {% endif %}
+
+  <form action="/triage/select-symptoms" method="post" id="symptom-selection-form">
+    <h1 class="nhsuk-heading-xl" id="top">{{ pageName }}</h1>
+    <section class="selected-symptoms" aria-labelledby="selected-symptoms-heading" aria-live="polite">
+      <h2 class="nhsuk-heading-s" id="selected-symptoms-heading" tabindex="-1">Selected symptoms</h2>
+      <div class="selected-symptoms__content" id="selected-symptoms-content">
+        <p class="selected-symptoms__empty">None selected.</p>
+        <p id="selected-symptoms-count" hidden>0 symptoms selected</p>
+        <ul class="selected-symptoms__list" id="selected-symptoms-list"></ul>
+      </div>
+    </section>
+
+    {{ button({ text: "Next", classes: "symptom-selection-next" }) }}
+
+    <hr class="nhsuk-section-break nhsuk-section-break--visible nhsuk-u-margin-top-5 nhsuk-u-margin-bottom-5">
+
+    <h2 class="nhsuk-heading-m symptom-topic-heading" id="symptom-selection-heading">All symptoms ({{ topicCount }})</h2>
+    <p>You can choose more than one symptom.</p>
+
+      <div class="symptom-search-control">
+      {{ searchInput({
+        id: "symptom-search",
+        name: "searchTerm",
+        label: {
+          text: "Search symptoms",
+          classes: "nhsuk-u-visually-hidden"
+        },
+        button: {
+          type: "button",
+          ariaLabel: "Search symptoms"
+        }
+      }) }}
+    </div>
+    <p class="nhsuk-u-visually-hidden" id="symptom-selection-search-status" role="status" aria-live="polite"></p>
+
+    {% for group in topicGroups %}
+      <section class="symptom-selection-group" aria-labelledby="symptom-group-{{ group.letter | lower }}">
+        <h3 class="nhsuk-heading-m symptom-selection-group__heading" id="symptom-group-{{ group.letter | lower }}">{{ group.letter }}</h3>
+        {% for topic in group.topics %}
+          <div class="symptom-selection-entry">
+            <input class="nhsuk-u-visually-hidden symptom-selection-entry__input" type="checkbox" name="_selectedSymptoms" value="{{ topic.id }}" id="symptom-{{ topic.id }}">
+            <label class="symptom-selection-card" for="symptom-{{ topic.id }}">
+              <span class="symptom-selection-card__content">
+                <span class="symptom-selection-card__title">{{ topic.title }}</span>
+                {% for paragraph in topic.description %}
+                  <span class="symptom-selection-card__description">{{ paragraph }}</span>
+                {% endfor %}
+              </span>
+              <span class="symptom-selection-card__action">
+                <span class="symptom-selection-card__select">Select this symptom</span>
+                <span class="symptom-selection-card__selected">Selected symptom</span>
+              </span>
+            </label>
+          </div>
+        {% endfor %}
+        {% if not loop.last %}
+          <hr class="nhsuk-section-break nhsuk-section-break--visible nhsuk-u-margin-top-5 nhsuk-u-margin-bottom-5">
+        {% endif %}
+      </section>
+    {% endfor %}
+    <p id="symptom-selection-no-results" hidden>No symptoms match your search. Try another word.</p>
+    <p class="symptom-search-clear-link" id="symptom-selection-clear-search" hidden><a href="#symptom-search">Clear search</a></p>
+  </form>
+  <hr class="app-section-break">
+  <div style="background:#fff; padding:20px 20px 5px 20px; margin-top:30px; margin-bottom:30px; border-left:4px solid 	#4c6272;">
+    <p>If you cannot find the right symptoms, you can <a href="/triage/describe-symptoms">explain your problem instead</a></p>
+  </div>
+{% endblock %}

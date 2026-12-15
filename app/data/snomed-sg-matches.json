@@ -1,0 +1,1157 @@
+[
+  {
+    "code": "21522001",
+    "term": "Abdominal pain (finding)",
+    "significantFindings": [
+      {
+        "code": "429715006",
+        "term": "Gestation greater than 20 weeks (finding)"
+      },
+      {
+        "code": "77386006",
+        "term": "Pregnancy (finding)"
+      },
+      {
+        "code": "12063002",
+        "term": "Rectal hemorrhage (disorder)"
+      }
+    ]
+  },
+  {
+    "code": "399963005",
+    "term": "Abrasion (disorder)",
+    "significantFindings": []
+  },
+  {
+    "code": "11381005",
+    "term": "Acne (disorder)",
+    "significantFindings": []
+  },
+  {
+    "code": "863071000000100",
+    "term": "Adhesive product bonded to skin (finding)",
+    "significantFindings": []
+  },
+  {
+    "code": "25702006",
+    "term": "Alcohol intoxication (disorder)",
+    "significantFindings": []
+  },
+  {
+    "code": "419076005",
+    "term": "Allergic reaction (disorder)",
+    "significantFindings": []
+  },
+  {
+    "code": "417350008",
+    "term": "Altered behavior (finding)",
+    "significantFindings": []
+  },
+  {
+    "code": "247325003",
+    "term": "Altered sensation of skin (finding)",
+    "significantFindings": []
+  },
+  {
+    "code": "18618006",
+    "term": "Aura (finding)",
+    "significantFindings": []
+  },
+  {
+    "code": "782161000",
+    "term": "Bite (event)",
+    "significantFindings": []
+  },
+  {
+    "code": "770981003",
+    "term": "Bite of arthropod (event)",
+    "significantFindings": []
+  },
+  {
+    "code": "782162007",
+    "term": "Bite of nonhuman animal (event)",
+    "significantFindings": []
+  },
+  {
+    "code": "131148009",
+    "term": "Bleeding (finding)",
+    "significantFindings": [
+      {
+        "code": "417746004",
+        "term": "Traumatic injury (disorder)"
+      }
+    ]
+  },
+  {
+    "code": "249366005",
+    "term": "Bleeding from nose (finding)",
+    "significantFindings": []
+  },
+  {
+    "code": "289530006",
+    "term": "Bleeding from vagina (finding)",
+    "significantFindings": [
+      {
+        "code": "77386006",
+        "term": "Pregnancy (finding)"
+      }
+    ]
+  },
+  {
+    "code": "22490002",
+    "term": "Bleeding of mouth (finding)",
+    "significantFindings": []
+  },
+  {
+    "code": "417237009",
+    "term": "Blister of skin AND/OR mucosa (disorder)",
+    "significantFindings": []
+  },
+  {
+    "code": "34436003",
+    "term": "Blood in urine (finding)",
+    "significantFindings": []
+  },
+  {
+    "code": "314533000",
+    "term": "Blunt injury of eye (disorder)",
+    "significantFindings": [
+      {
+        "code": "425426005",
+        "term": "Absence of open wound (situation)"
+      }
+    ]
+  },
+  {
+    "code": "422916003",
+    "term": "Blunt injury of thorax (disorder)",
+    "significantFindings": [
+      {
+        "code": "425426005",
+        "term": "Absence of open wound (situation)"
+      }
+    ]
+  },
+  {
+    "code": "89164003",
+    "term": "Breast lump (finding)",
+    "significantFindings": [
+      {
+        "code": "77386006",
+        "term": "Pregnancy (finding)"
+      }
+    ]
+  },
+  {
+    "code": "290085007",
+    "term": "Breast problem (finding)",
+    "significantFindings": []
+  },
+  {
+    "code": "125666000",
+    "term": "Burn (disorder)",
+    "significantFindings": []
+  },
+  {
+    "code": "426284001",
+    "term": "Chemical burn (disorder)",
+    "significantFindings": []
+  },
+  {
+    "code": "211659009",
+    "term": "Chemical burn of eyelid region (disorder)",
+    "significantFindings": []
+  },
+  {
+    "code": "262525000",
+    "term": "Chest injury (disorder)",
+    "significantFindings": [
+      {
+        "code": "321000161101",
+        "term": "Open wound of skin (disorder)"
+      }
+    ]
+  },
+  {
+    "code": "29857009",
+    "term": "Chest pain (finding)",
+    "significantFindings": []
+  },
+  {
+    "code": "737427001",
+    "term": "Clinical management plan (record artifact)",
+    "significantFindings": []
+  },
+  {
+    "code": "771542000",
+    "term": "Cold extremity (finding)",
+    "significantFindings": []
+  },
+  {
+    "code": "473036007",
+    "term": "Complication associated with cardiac implant (disorder)",
+    "significantFindings": []
+  },
+  {
+    "code": "473023007",
+    "term": "Complication associated with device (disorder)",
+    "significantFindings": []
+  },
+  {
+    "code": "473038008",
+    "term": "Complication associated with orthopedic device (disorder)",
+    "significantFindings": []
+  },
+  {
+    "code": "427793007",
+    "term": "Complication of urinary catheter (disorder)",
+    "significantFindings": []
+  },
+  {
+    "code": "14760008",
+    "term": "Constipation (finding)",
+    "significantFindings": [
+      {
+        "code": "77386006",
+        "term": "Pregnancy (finding)"
+      }
+    ]
+  },
+  {
+    "code": "49727002",
+    "term": "Cough (finding)",
+    "significantFindings": [
+      {
+        "code": "77386006",
+        "term": "Pregnancy (finding)"
+      }
+    ]
+  },
+  {
+    "code": "278542003",
+    "term": "Dental appliance or restoration finding (finding)",
+    "significantFindings": []
+  },
+  {
+    "code": "73211009",
+    "term": "Diabetes mellitus (disorder)",
+    "significantFindings": []
+  },
+  {
+    "code": "62315008",
+    "term": "Diarrhea (finding)",
+    "significantFindings": []
+  },
+  {
+    "code": "249519007",
+    "term": "Diarrhea and vomiting (finding)",
+    "significantFindings": [
+      {
+        "code": "429715006",
+        "term": "Gestation greater than 20 weeks (finding)"
+      },
+      {
+        "code": "77386006",
+        "term": "Pregnancy (finding)"
+      }
+    ]
+  },
+  {
+    "code": "230145002",
+    "term": "Difficulty breathing (finding)",
+    "significantFindings": [
+      {
+        "code": "77386006",
+        "term": "Pregnancy (finding)"
+      }
+    ]
+  },
+  {
+    "code": "102835006",
+    "term": "Difficulty passing urine (finding)",
+    "significantFindings": []
+  },
+  {
+    "code": "289084000",
+    "term": "Difficulty performing breastfeeding (finding)",
+    "significantFindings": []
+  },
+  {
+    "code": "301345002",
+    "term": "Difficulty sleeping (finding)",
+    "significantFindings": []
+  },
+  {
+    "code": "288939007",
+    "term": "Difficulty swallowing (finding)",
+    "significantFindings": []
+  },
+  {
+    "code": "246679005",
+    "term": "Discharge from eye (finding)",
+    "significantFindings": []
+  },
+  {
+    "code": "840539006",
+    "term": "Disease caused by severe acute respiratory syndrome coronavirus 2 (disorder)",
+    "significantFindings": []
+  },
+  {
+    "code": "60113004",
+    "term": "Disorder of eyelid (disorder)",
+    "significantFindings": []
+  },
+  {
+    "code": "128137003",
+    "term": "Disorder of lower leg (disorder)",
+    "significantFindings": []
+  },
+  {
+    "code": "105995000",
+    "term": "Disorder of teeth AND/OR supporting structures (disorder)",
+    "significantFindings": []
+  },
+  {
+    "code": "404640003",
+    "term": "Dizziness (finding)",
+    "significantFindings": [
+      {
+        "code": "77386006",
+        "term": "Pregnancy (finding)"
+      }
+    ]
+  },
+  {
+    "code": "267036007",
+    "term": "Dyspnea (finding)",
+    "significantFindings": []
+  },
+  {
+    "code": "300132001",
+    "term": "Ear discharge (finding)",
+    "significantFindings": []
+  },
+  {
+    "code": "297268004",
+    "term": "Ear, nose and throat finding (finding)",
+    "significantFindings": []
+  },
+  {
+    "code": "271807003",
+    "term": "Eruption of skin (disorder)",
+    "significantFindings": []
+  },
+  {
+    "code": "386053000",
+    "term": "Evaluation procedure (procedure)",
+    "significantFindings": []
+  },
+  {
+    "code": "40537000",
+    "term": "Exposure to cold (event)",
+    "significantFindings": []
+  },
+  {
+    "code": "418611001",
+    "term": "Exposure to heat (event)",
+    "significantFindings": []
+  },
+  {
+    "code": "118235002",
+    "term": "Eye / vision finding (finding)",
+    "significantFindings": []
+  },
+  {
+    "code": "84229001",
+    "term": "Fatigue (finding)",
+    "significantFindings": [
+      {
+        "code": "77386006",
+        "term": "Pregnancy (finding)"
+      }
+    ]
+  },
+  {
+    "code": "386661006",
+    "term": "Fever (finding)",
+    "significantFindings": []
+  },
+  {
+    "code": "419518009",
+    "term": "Finding of ankle or foot (finding)",
+    "significantFindings": [
+      {
+        "code": "425426005",
+        "term": "Absence of open wound (situation)"
+      },
+      {
+        "code": "321000161101",
+        "term": "Open wound of skin (disorder)"
+      }
+    ]
+  },
+  {
+    "code": "116311003",
+    "term": "Finding of hand region (finding)",
+    "significantFindings": []
+  },
+  {
+    "code": "300359004",
+    "term": "Finding of vomiting (finding)",
+    "significantFindings": []
+  },
+  {
+    "code": "409029008",
+    "term": "Finding related to dying process (finding)",
+    "significantFindings": []
+  },
+  {
+    "code": "118199002",
+    "term": "Finding relating to sexuality and sexual activity (finding)",
+    "significantFindings": []
+  },
+  {
+    "code": "242594004",
+    "term": "Fish sting (event)",
+    "significantFindings": []
+  },
+  {
+    "code": "247355005",
+    "term": "Flank pain (finding)",
+    "significantFindings": [
+      {
+        "code": "77386006",
+        "term": "Pregnancy (finding)"
+      }
+    ]
+  },
+  {
+    "code": "47933007",
+    "term": "Foot pain (finding)",
+    "significantFindings": []
+  },
+  {
+    "code": "75441006",
+    "term": "Foreign body in ear (disorder)",
+    "significantFindings": []
+  },
+  {
+    "code": "450671000124109",
+    "term": "Foreign body in eye (disorder)",
+    "significantFindings": []
+  },
+  {
+    "code": "74699008",
+    "term": "Foreign body in nose (disorder)",
+    "significantFindings": []
+  },
+  {
+    "code": "73830004",
+    "term": "Foreign body in penis (disorder)",
+    "significantFindings": []
+  },
+  {
+    "code": "70176004",
+    "term": "Foreign body in rectum (disorder)",
+    "significantFindings": []
+  },
+  {
+    "code": "93458008",
+    "term": "Foreign body in skin (disorder)",
+    "significantFindings": []
+  },
+  {
+    "code": "34124000",
+    "term": "Foreign body in vagina (disorder)",
+    "significantFindings": []
+  },
+  {
+    "code": "213257006",
+    "term": "Generally unwell (finding)",
+    "significantFindings": []
+  },
+  {
+    "code": "300479008",
+    "term": "Genital finding (finding)",
+    "significantFindings": []
+  },
+  {
+    "code": "282772005",
+    "term": "Genital injury (disorder)",
+    "significantFindings": [
+      {
+        "code": "425426005",
+        "term": "Absence of open wound (situation)"
+      },
+      {
+        "code": "429715006",
+        "term": "Gestation greater than 20 weeks (finding)"
+      },
+      {
+        "code": "321000161101",
+        "term": "Open wound of skin (disorder)"
+      },
+      {
+        "code": "77386006",
+        "term": "Pregnancy (finding)"
+      }
+    ]
+  },
+  {
+    "code": "282749008",
+    "term": "Head and neck injury (disorder)",
+    "significantFindings": [
+      {
+        "code": "425426005",
+        "term": "Absence of open wound (situation)"
+      },
+      {
+        "code": "321000161101",
+        "term": "Open wound of skin (disorder)"
+      }
+    ]
+  },
+  {
+    "code": "25064002",
+    "term": "Headache (finding)",
+    "significantFindings": [
+      {
+        "code": "77386006",
+        "term": "Pregnancy (finding)"
+      }
+    ]
+  },
+  {
+    "code": "1854821000000102",
+    "term": "Healthcare information requested (finding)",
+    "significantFindings": []
+  },
+  {
+    "code": "300228004",
+    "term": "Hearing problem (finding)",
+    "significantFindings": []
+  },
+  {
+    "code": "8765009",
+    "term": "Hematemesis (disorder)",
+    "significantFindings": []
+  },
+  {
+    "code": "66857006",
+    "term": "Hemoptysis (finding)",
+    "significantFindings": []
+  },
+  {
+    "code": "65958008",
+    "term": "Hiccoughs (finding)",
+    "significantFindings": []
+  },
+  {
+    "code": "242605002",
+    "term": "Human bite (event)",
+    "significantFindings": []
+  },
+  {
+    "code": "39104002",
+    "term": "Illness (finding)",
+    "significantFindings": []
+  },
+  {
+    "code": "72042002",
+    "term": "Incontinence of feces (finding)",
+    "significantFindings": []
+  },
+  {
+    "code": "71011005",
+    "term": "Infestation caused by Phthirus pubis (disorder)",
+    "significantFindings": []
+  },
+  {
+    "code": "128869009",
+    "term": "Infestation caused by Sarcoptes scabiei var hominis (disorder)",
+    "significantFindings": []
+  },
+  {
+    "code": "95891005",
+    "term": "Influenza-like illness (finding)",
+    "significantFindings": [
+      {
+        "code": "77386006",
+        "term": "Pregnancy (finding)"
+      }
+    ]
+  },
+  {
+    "code": "102570003",
+    "term": "Inguinal pain (finding)",
+    "significantFindings": [
+      {
+        "code": "428566005",
+        "term": "Gestation less than 20 weeks (finding)"
+      },
+      {
+        "code": "77386006",
+        "term": "Pregnancy (finding)"
+      },
+      {
+        "code": "274743004",
+        "term": "Swelling of inguinal region (finding)"
+      }
+    ]
+  },
+  {
+    "code": "225391007",
+    "term": "Injury assessment (procedure)",
+    "significantFindings": [
+      {
+        "code": "102528008",
+        "term": "Age more than 65 years (finding)"
+      }
+    ]
+  },
+  {
+    "code": "371708003",
+    "term": "Injury caused by electrical exposure (disorder)",
+    "significantFindings": []
+  },
+  {
+    "code": "128069005",
+    "term": "Injury of abdomen (disorder)",
+    "significantFindings": [
+      {
+        "code": "425426005",
+        "term": "Absence of open wound (situation)"
+      },
+      {
+        "code": "321000161101",
+        "term": "Open wound of skin (disorder)"
+      },
+      {
+        "code": "77386006",
+        "term": "Pregnancy (finding)"
+      }
+    ]
+  },
+  {
+    "code": "284002000",
+    "term": "Injury of dental structures (disorder)",
+    "significantFindings": []
+  },
+  {
+    "code": "52011008",
+    "term": "Injury of finger (disorder)",
+    "significantFindings": [
+      {
+        "code": "425426005",
+        "term": "Absence of open wound (situation)"
+      },
+      {
+        "code": "321000161101",
+        "term": "Open wound of skin (disorder)"
+      }
+    ]
+  },
+  {
+    "code": "127279002",
+    "term": "Injury of lower limb (disorder)",
+    "significantFindings": [
+      {
+        "code": "425426005",
+        "term": "Absence of open wound (situation)"
+      },
+      {
+        "code": "321000161101",
+        "term": "Open wound of skin (disorder)"
+      }
+    ]
+  },
+  {
+    "code": "275320004",
+    "term": "Injury of nail (disorder)",
+    "significantFindings": []
+  },
+  {
+    "code": "282776008",
+    "term": "Injury of toe (disorder)",
+    "significantFindings": [
+      {
+        "code": "425426005",
+        "term": "Absence of open wound (situation)"
+      },
+      {
+        "code": "321000161101",
+        "term": "Open wound of skin (disorder)"
+      }
+    ]
+  },
+  {
+    "code": "127278005",
+    "term": "Injury of upper extremity (disorder)",
+    "significantFindings": [
+      {
+        "code": "425426005",
+        "term": "Absence of open wound (situation)"
+      },
+      {
+        "code": "321000161101",
+        "term": "Open wound of skin (disorder)"
+      }
+    ]
+  },
+  {
+    "code": "897603007",
+    "term": "Injury of wrist and/or hand (disorder)",
+    "significantFindings": [
+      {
+        "code": "425426005",
+        "term": "Absence of open wound (situation)"
+      },
+      {
+        "code": "321000161101",
+        "term": "Open wound of skin (disorder)"
+      }
+    ]
+  },
+  {
+    "code": "418290006",
+    "term": "Itching (finding)",
+    "significantFindings": []
+  },
+  {
+    "code": "118216002",
+    "term": "Labor finding (finding)",
+    "significantFindings": []
+  },
+  {
+    "code": "278040002",
+    "term": "Loss of hair (finding)",
+    "significantFindings": []
+  },
+  {
+    "code": "279039007",
+    "term": "Low back pain (finding)",
+    "significantFindings": [
+      {
+        "code": "429715006",
+        "term": "Gestation greater than 20 weeks (finding)"
+      },
+      {
+        "code": "77386006",
+        "term": "Pregnancy (finding)"
+      }
+    ]
+  },
+  {
+    "code": "282766005",
+    "term": "Lower back injury (disorder)",
+    "significantFindings": [
+      {
+        "code": "425426005",
+        "term": "Absence of open wound (situation)"
+      },
+      {
+        "code": "321000161101",
+        "term": "Open wound of skin (disorder)"
+      },
+      {
+        "code": "77386006",
+        "term": "Pregnancy (finding)"
+      }
+    ]
+  },
+  {
+    "code": "297960002",
+    "term": "Mass of skin (finding)",
+    "significantFindings": []
+  },
+  {
+    "code": "182888003",
+    "term": "Medication requested (situation)",
+    "significantFindings": []
+  },
+  {
+    "code": "413307004",
+    "term": "Mental health problem (finding)",
+    "significantFindings": []
+  },
+  {
+    "code": "425144005",
+    "term": "Minor open wound (disorder)",
+    "significantFindings": []
+  },
+  {
+    "code": "36521000",
+    "term": "Missed period (finding)",
+    "significantFindings": []
+  },
+  {
+    "code": "68235000",
+    "term": "Nasal congestion (finding)",
+    "significantFindings": []
+  },
+  {
+    "code": "102957003",
+    "term": "Neurological finding (finding)",
+    "significantFindings": []
+  },
+  {
+    "code": "162164007",
+    "term": "Nipple discharge symptom (finding)",
+    "significantFindings": [
+      {
+        "code": "77386006",
+        "term": "Pregnancy (finding)"
+      }
+    ]
+  },
+  {
+    "code": "1141717000",
+    "term": "No injury due to fall (situation)",
+    "significantFindings": []
+  },
+  {
+    "code": "87970004",
+    "term": "Nonfatal submersion (disorder)",
+    "significantFindings": []
+  },
+  {
+    "code": "41652007",
+    "term": "Pain in eye (finding)",
+    "significantFindings": []
+  },
+  {
+    "code": "10601006",
+    "term": "Pain in lower limb (finding)",
+    "significantFindings": []
+  },
+  {
+    "code": "162397003",
+    "term": "Pain in throat (finding)",
+    "significantFindings": []
+  },
+  {
+    "code": "53430007",
+    "term": "Pain of breast (finding)",
+    "significantFindings": [
+      {
+        "code": "77386006",
+        "term": "Pregnancy (finding)"
+      }
+    ]
+  },
+  {
+    "code": "301354004",
+    "term": "Pain of ear (finding)",
+    "significantFindings": []
+  },
+  {
+    "code": "301365009",
+    "term": "Pain of head and neck region (finding)",
+    "significantFindings": []
+  },
+  {
+    "code": "49218002",
+    "term": "Pain of hip region (finding)",
+    "significantFindings": []
+  },
+  {
+    "code": "45326000",
+    "term": "Pain of shoulder region (finding)",
+    "significantFindings": []
+  },
+  {
+    "code": "80313002",
+    "term": "Palpitations (finding)",
+    "significantFindings": [
+      {
+        "code": "77386006",
+        "term": "Pregnancy (finding)"
+      }
+    ]
+  },
+  {
+    "code": "81000006",
+    "term": "Pediculosis capitis (disorder)",
+    "significantFindings": []
+  },
+  {
+    "code": "315296002",
+    "term": "Penetrating wound of eye (disorder)",
+    "significantFindings": [
+      {
+        "code": "321000161101",
+        "term": "Open wound of skin (disorder)"
+      }
+    ]
+  },
+  {
+    "code": "75478009",
+    "term": "Poisoning (disorder)",
+    "significantFindings": []
+  },
+  {
+    "code": "77386006",
+    "term": "Pregnancy (finding)",
+    "significantFindings": []
+  },
+  {
+    "code": "1088121000000108",
+    "term": "Prescription requested (finding)",
+    "significantFindings": []
+  },
+  {
+    "code": "724625003",
+    "term": "Problem of upper limb (finding)",
+    "significantFindings": []
+  },
+  {
+    "code": "271437004",
+    "term": "Problem situation relating to social and personal history (finding)",
+    "significantFindings": []
+  },
+  {
+    "code": "767981000000107",
+    "term": "Problem with contraception (finding)",
+    "significantFindings": []
+  },
+  {
+    "code": "719890004",
+    "term": "Problem with immobilizing cast (finding)",
+    "significantFindings": []
+  },
+  {
+    "code": "12063002",
+    "term": "Rectal hemorrhage (disorder)",
+    "significantFindings": []
+  },
+  {
+    "code": "309572008",
+    "term": "Rectal symptoms (finding)",
+    "significantFindings": []
+  },
+  {
+    "code": "276369006",
+    "term": "Reduced fetal movement (finding)",
+    "significantFindings": []
+  },
+  {
+    "code": "305912004",
+    "term": "Referral by health worker (procedure)",
+    "significantFindings": []
+  },
+  {
+    "code": "1010196001",
+    "term": "Safeguarding concern (finding)",
+    "significantFindings": []
+  },
+  {
+    "code": "246975001",
+    "term": "Scleral icterus (finding)",
+    "significantFindings": []
+  },
+  {
+    "code": "313287004",
+    "term": "Seizure related finding (finding)",
+    "significantFindings": []
+  },
+  {
+    "code": "248062006",
+    "term": "Self-injurious behavior (finding)",
+    "significantFindings": []
+  },
+  {
+    "code": "705083008",
+    "term": "Sensation of irritation of eye proper (finding)",
+    "significantFindings": []
+  },
+  {
+    "code": "2611000119103",
+    "term": "Sensory disorder of smell and/or taste (disorder)",
+    "significantFindings": []
+  },
+  {
+    "code": "715949008",
+    "term": "Serious physical health problem (finding)",
+    "significantFindings": []
+  },
+  {
+    "code": "36971009",
+    "term": "Sinusitis (disorder)",
+    "significantFindings": []
+  },
+  {
+    "code": "297982009",
+    "term": "Skin problem (finding)",
+    "significantFindings": []
+  },
+  {
+    "code": "238456006",
+    "term": "Snake bite (event)",
+    "significantFindings": []
+  },
+  {
+    "code": "403194002",
+    "term": "Solar erythema (disorder)",
+    "significantFindings": []
+  },
+  {
+    "code": "161887000",
+    "term": "Spontaneous bruising (disorder)",
+    "significantFindings": []
+  },
+  {
+    "code": "225577002",
+    "term": "Stoma finding (finding)",
+    "significantFindings": []
+  },
+  {
+    "code": "415658005",
+    "term": "Substance misuse behavior (finding)",
+    "significantFindings": []
+  },
+  {
+    "code": "769211000000103",
+    "term": "Suspected cerebrovascular accident (situation)",
+    "significantFindings": []
+  },
+  {
+    "code": "14448006",
+    "term": "Swallowed foreign body (disorder)",
+    "significantFindings": []
+  },
+  {
+    "code": "289526008",
+    "term": "Swelling of vaginal wall (finding)",
+    "significantFindings": []
+  },
+  {
+    "code": "8004003",
+    "term": "Teething syndrome (finding)",
+    "significantFindings": []
+  },
+  {
+    "code": "298373009",
+    "term": "Temporomandibular joint locking (finding)",
+    "significantFindings": []
+  },
+  {
+    "code": "314534006",
+    "term": "Thermal burn (disorder)",
+    "significantFindings": []
+  },
+  {
+    "code": "6020002",
+    "term": "Tinea pedis (disorder)",
+    "significantFindings": []
+  },
+  {
+    "code": "309567004",
+    "term": "Toe problem (finding)",
+    "significantFindings": []
+  },
+  {
+    "code": "27355003",
+    "term": "Toothache (finding)",
+    "significantFindings": []
+  },
+  {
+    "code": "232356000",
+    "term": "Traumatic epistaxis (disorder)",
+    "significantFindings": []
+  },
+  {
+    "code": "417746004",
+    "term": "Traumatic injury (disorder)",
+    "significantFindings": []
+  },
+  {
+    "code": "417163006",
+    "term": "Traumatic or non-traumatic injury (disorder)",
+    "significantFindings": [
+      {
+        "code": "429715006",
+        "term": "Gestation greater than 20 weeks (finding)"
+      },
+      {
+        "code": "77386006",
+        "term": "Pregnancy (finding)"
+      }
+    ]
+  },
+  {
+    "code": "26079004",
+    "term": "Tremor (finding)",
+    "significantFindings": []
+  },
+  {
+    "code": "225390008",
+    "term": "Triage (procedure)",
+    "significantFindings": []
+  },
+  {
+    "code": "26284000",
+    "term": "Ulcer of mouth (disorder)",
+    "significantFindings": []
+  },
+  {
+    "code": "1075011000000102",
+    "term": "Unable to get up from floor (finding)",
+    "significantFindings": [
+      {
+        "code": "102528008",
+        "term": "Age more than 65 years (finding)"
+      },
+      {
+        "code": "897601009",
+        "term": "Injury of head and/or neck (disorder)"
+      },
+      {
+        "code": "127279002",
+        "term": "Injury of lower limb (disorder)"
+      },
+      {
+        "code": "48125009",
+        "term": "Injury of trunk (disorder)"
+      },
+      {
+        "code": "127278005",
+        "term": "Injury of upper extremity (disorder)"
+      }
+    ]
+  },
+  {
+    "code": "249274008",
+    "term": "Urinary symptoms (finding)",
+    "significantFindings": []
+  },
+  {
+    "code": "271939006",
+    "term": "Vaginal discharge (finding)",
+    "significantFindings": []
+  },
+  {
+    "code": "161816004",
+    "term": "Vaginal irritation (finding)",
+    "significantFindings": []
+  },
+  {
+    "code": "63102001",
+    "term": "Visual disturbance (disorder)",
+    "significantFindings": []
+  },
+  {
+    "code": "416462003",
+    "term": "Wound (disorder)",
+    "significantFindings": []
+  },
+  {
+    "code": "225552003",
+    "term": "Wound finding (finding)",
+    "significantFindings": []
+  },
+  {
+    "code": "225549006",
+    "term": "Yellow skin (finding)",
+    "significantFindings": []
+  }
+]
