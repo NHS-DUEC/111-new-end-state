@@ -4,6 +4,7 @@ import { symptomTopics } from './data/symptom-topics.js'
 import { summarizeSymptomDescription } from './data/snomed-symptom-matcher.js'
 import { matchEmergencySymptoms } from './data/emergency-symptom-matcher.js'
 import { getNhsSymptomAdvice } from './data/nhs-symptom-advice.js'
+import { emergencyConditions, getEmergencyConditions } from './data/emergency-check-topics.js'
 
 const router = express.Router()
 
@@ -89,7 +90,9 @@ router.get('/triage/describe-symptoms-v1', (req, res) => {
 })
 
 router.get('/triage/check-its-not-an-emergency', (req, res) => {
-  res.render('check-its-not-an-emergency.html')
+  res.render('check-its-not-an-emergency.html', {
+    emergencyConditions: Object.values(emergencyConditions)
+  })
 })
 
 router.get('/triage/check-symptoms', (req, res) => {
@@ -274,6 +277,15 @@ router.post('/triage/symptom-summary-v1/next', (req, res) => {
   })
 })
 
+function renderAfterSelection (res, selectedTopics, backUrl) {
+  const conditions = getEmergencyConditions(selectedTopics.map(({ id }) => id))
+  res.render(conditions.length ? 'check-its-not-an-emergency.html' : 'check-symptoms-question.html', {
+    selectedSymptoms: selectedTopics,
+    emergencyConditions: conditions,
+    backUrl
+  })
+}
+
 router.get('/triage/select-symptoms', (req, res) => {
   renderSymptomTopics(req, res, 'select-symptoms.html', symptomSearchPaths.current)
 })
@@ -300,10 +312,7 @@ router.post('/triage/search-symptoms', (req, res) => {
     })
   }
 
-  res.render('check-symptoms-question.html', {
-    selectedSymptoms: selectedTopics,
-    backUrl: '/triage/search-symptoms'
-  })
+  renderAfterSelection(res, selectedTopics, '/triage/search-symptoms')
 })
 
 router.get('/triage/select-symptoms-v1', (req, res) => {
@@ -329,9 +338,24 @@ router.post('/triage/select-symptoms', (req, res) => {
     )
   }
 
+  renderAfterSelection(res, selectedTopics, symptomSearchPaths.current)
+})
+
+router.post('/triage/check-its-not-an-emergency/next', (req, res) => {
+  const submittedIds = req.body?._selectedSymptoms
+  const selectedIds = Array.isArray(submittedIds)
+    ? submittedIds.filter((id) => typeof id === 'string')
+    : typeof submittedIds === 'string'
+      ? [submittedIds]
+      : []
+  const selectedTopics = symptomTopics.filter(({ id }) => selectedIds.includes(id))
+  const backUrl = ['/triage/search-symptoms', symptomSearchPaths.current].includes(req.body?._backUrl)
+    ? req.body._backUrl
+    : symptomSearchPaths.current
+
   res.render('check-symptoms-question.html', {
     selectedSymptoms: selectedTopics,
-    backUrl: symptomSearchPaths.current
+    backUrl
   })
 })
 
