@@ -1,0 +1,116 @@
+{% extends "page-template.html" %}
+
+{% set pageName = "Get help for your symptoms" %}
+{% set noPageHeading = true %}
+
+{% block beforeContent %}
+{% endblock %}
+
+{% block pageContent %}
+  {% from "nhsuk/components/button/macro.njk" import button %}
+
+    <h2 class="nhsuk-caption-l">111 online</h2>
+  <h1 class="nhsuk-heading-xl nhsuk-u-margin-bottom-6">{{ pageName }}</h1>
+   <p>If you think you need medical help right now, 111 online can tell you what to do next.</p>
+  <p>It uses an AI tool to suggest NHS services or advice.</p>
+  <p>Tell us your problem and we will tell you how to get the help you need.</p>
+  
+  <h2 class="nhsuk-heading-m">Tell us about your problem</h2>
+
+  <form action="{{ summaryAction or '/triage/symptom-summary' }}" method="post">
+    <div class="symptom-description-field">
+      {{ textarea({
+        id: "symptom-description",
+        name: "_symptomDescription",
+        value: description,
+        label: {
+          text: "Tell us about your problem",
+          classes: "nhsuk-u-visually-hidden"
+        },
+        rows: 4,
+        errorMessage: {
+          text: "Enter a description of your symptoms or injury"
+        } if descriptionError else undefined
+      }) }}
+
+      <span class="symptom-description-listening" id="voice-input-indicator" role="status" aria-live="polite" hidden>
+        <span class="symptom-description-listening__dots" aria-hidden="true">
+          <span></span><span></span><span></span>
+        </span>
+        <span>Listening</span>
+      </span>
+      <button class="symptom-description-voice" type="button" id="voice-input-button" aria-label="Start voice input" hidden>
+        <svg class="nhsuk-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <path d="M12 3a3 3 0 0 0-3 3v5a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3Z"/>
+          <path d="M6 11a6 6 0 0 0 12 0M12 17v4m-4 0h8" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"/>
+        </svg>
+      </button>
+    </div>
+    <p id="voice-input-status" class="nhsuk-u-visually-hidden" role="status" aria-live="polite"></p>
+
+    {{ button({ text: "Next" }) }}
+
+    <p>You can also:</p>
+    <ul>
+      <li><a href="search-symptoms">search for the symptoms you want help with</a></li>
+      <li><a href="#">get help with a prescription or medicine</a></li>
+      <li><a href="https://111.nhs.uk/Help/OtherWays">get help in another language or British Sign Language (BSL)</a></li>
+      </ul>
+
+  </form>
+
+  <hr class="app-section-break">
+
+  <details class="nhsuk-details nhsuk-expander homepage-expander">
+      <summary class="nhsuk-details__summary">
+        <span class="nhsuk-details__summary-text">Using the NHS App</span>
+      </summary>
+      <div class="nhsuk-details__text">
+        <p>Get help for your symptoms with 111 online in the NHS App. You can also use the app to:</p>
+        <ul>
+          <li>request GP appointments</li>
+          <li>manage hospital referrals</li>
+          <li>order repeat prescriptions</li>
+        </ul>
+        {{ actionLink({
+          text: "Find out more about the NHS App",
+          href: "https://www.nhs.uk/nhs-app/"
+        }) }}
+      </div>
+  </details>
+
+  <details class="nhsuk-details nhsuk-expander homepage-expander">
+      <summary class="nhsuk-details__summary">
+        <span class="nhsuk-details__summary-text">See more NHS services</span>
+      </summary>
+      <div class="nhsuk-details__text">
+        <p>Find information about GPs, pharmacies and hospitals, local services, and online services for managing your health.</p>
+        {{ actionLink({
+          text: "Find more services on the NHS website",
+          href: "https://www.nhs.uk/nhs-services/"
+        }) }}
+      </div>
+  </details>
+
+  <details class="nhsuk-details nhsuk-expander homepage-expander">
+      <summary class="nhsuk-details__summary">
+        <span class="nhsuk-details__summary-text">How 111 online works</span>
+      </summary>
+      <div class="nhsuk-details__text">
+        <p>111 online cannot diagnose you. It will direct you to the best place to get help for your symptoms.</p>
+        <p>It cannot issue fit notes. Contact your GP surgery if you need one.</p>
+        <p>It also cannot make or cancel appointments with other NHS services.</p>
+        {{ actionLink({
+          text: "Read how 111 online works in detail",
+          href: "https://www.nhs.uk/nhs-services/urgent-and-emergency-care-services/when-to-use-111/how-nhs-111-online-works/"
+        }) }}
+        <p>111 online is available in England only.</p>
+        <p>Get help in:</p>
+        <ul>
+          <li><a href="https://www.nidirect.gov.uk/campaigns/illnesses-and-conditions">Northern Ireland</a></li>
+          <li><a href="https://www.nhs24.scot/">Scotland</a></li>
+          <li><a href="https://111.wales.nhs.uk/">Wales</a></li>
+        </ul>
+      </div>
+  </details>
+{% endblock %}

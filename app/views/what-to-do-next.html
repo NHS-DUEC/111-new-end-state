@@ -1,0 +1,59 @@
+{% extends "page-template.html" %}
+
+{% set pageName = "What to do next" %}
+
+{% block beforeContent %}
+  {{ backLink({
+    href: "/triage/describe-symptoms",
+    text: "Back"
+  }) }}
+{% endblock %}
+
+{% block pageContent %}
+  {% from "nhsuk/components/card/macro.njk" import card %}
+
+
+  <div class="what-to-do-next__recommended" style="margin-top:60px;">
+    <p class="nhsuk-tag">Recommended</p>
+    {{ card({
+      heading: {
+        text: "Check your symptoms",
+        level: 3
+      },
+      description: {
+        text: "Answer questions about your symptoms and find out where to get help."
+      },
+      href: "/triage/check-symptoms",
+      clickable: true,
+      variant: "primary"
+    }) }}
+  </div>
+
+  {% if adviceCards.length %}
+    {% for advice in adviceCards %}
+      {{ card({
+        heading: {
+          text: advice.title,
+          level: 3
+        },
+        description: {
+          text: advice.description
+        },
+        href: advice.href,
+        clickable: true
+      }) }}
+    {% endfor %}
+  {% else %}
+    {{ card({
+      heading: {
+        text: "Get advice on the NHS website",
+        level: 3
+      },
+      description: {
+        text: "Example advice card shown when no symptoms have been entered."
+      },
+      href: "https://www.nhs.uk/symptoms/headaches/",
+      clickable: true
+    }) }}
+  {% endif %}
+{% endblock %}

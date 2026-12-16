@@ -1,0 +1,108 @@
+{% extends "page-template.html" %}
+
+{% set pageName = "Get help for your symptoms or injury" %}
+{% set noPageHeading = true %}
+
+{% block beforeContent %}
+{% endblock %}
+
+{% block pageContent %}
+  {% from "nhsuk/components/card/macro.njk" import card %}
+
+  <h1 class="nhsuk-heading-xl nhsuk-u-margin-bottom-6">{{ pageName }}</h1>
+
+  <p>If you think you need medical help right now, 111 online can tell you what to do next.</p>
+  <p>It uses an AI tool to suggest NHS services or advice.</p>
+  <p>Tell us your problem and we will tell you how to get the help you need.</p>
+
+  <div class="nhsuk-grid-row">
+    <div class="nhsuk-grid-column-full">
+      {{ card({
+        heading: {
+          text: "Explain your problem",
+          size: "m"
+        },
+        description: {
+          text: "Describe what is wrong to find out what to do next."
+        },
+        href: "/triage/describe-symptoms",
+        clickable: true,
+        primary: true
+      }) }}
+    </div>
+    <div class="nhsuk-grid-column-full">
+      {{ card({
+        heading: {
+          text: "Select the symptoms you want help with",
+          size: "m"
+        },
+        description: {
+          text: "Choose your symptoms or injury from a list."
+        },
+        href: "/triage/check-its-not-an-emergency",
+        clickable: true,
+        primary: true,
+        classes: "nhsuk-u-margin-bottom-0"
+      }) }}
+    </div>
+  </div>
+
+  <p class="nhsuk-u-margin-top-6">
+    You can also <a href="#">get help in another language or British Sign Language (BSL)</a>
+  </p>
+
+  <hr class="homepage-rule">
+
+  <details class="nhsuk-details nhsuk-expander">
+    <summary class="nhsuk-details__summary">
+      <span class="nhsuk-details__summary-text">Using the NHS App</span>
+    </summary>
+    <div class="nhsuk-details__text">
+      <p>Get help for your symptoms with 111 online in the NHS App. You can also use the app to:</p>
+      <ul>
+        <li>request GP appointments</li>
+        <li>manage hospital referrals</li>
+        <li>order repeat prescriptions</li>
+      </ul>
+      {{ actionLink({
+        text: "Find out more about the NHS App",
+        href: "https://www.nhs.uk/nhs-app/"
+      }) }}
+    </div>
+  </details>
+
+  <details class="nhsuk-details nhsuk-expander">
+    <summary class="nhsuk-details__summary">
+      <span class="nhsuk-details__summary-text">See more NHS services</span>
+    </summary>
+    <div class="nhsuk-details__text">
+      <p>Find information about GPs, pharmacies and hospitals, local services, and online services for managing your health.</p>
+      {{ actionLink({
+        text: "Find more services on the NHS website",
+        href: "https://www.nhs.uk/nhs-services/"
+      }) }}
+    </div>
+  </details>
+
+  <details class="nhsuk-details nhsuk-expander">
+    <summary class="nhsuk-details__summary">
+      <span class="nhsuk-details__summary-text">How 111 online works</span>
+    </summary>
+    <div class="nhsuk-details__text">
+      <p>111 online cannot diagnose you. It will direct you to the best place to get help for your symptoms.</p>
+      <p>It cannot issue fit notes. Contact your GP surgery if you need one.</p>
+      <p>It also cannot make or cancel appointments with other NHS services.</p>
+      {{ actionLink({
+        text: "Read how 111 online works in detail",
+        href: "https://www.nhs.uk/nhs-services/urgent-and-emergency-care-services/when-to-use-111/how-nhs-111-online-works/"
+      }) }}
+      <p>111 online is available in England only.</p>
+      <p>Get help in:</p>
+      <ul>
+        <li><a href="https://www.nidirect.gov.uk/campaigns/illnesses-and-conditions">Northern Ireland</a></li>
+        <li><a href="https://www.nhs24.scot/">Scotland</a></li>
+        <li><a href="https://111.wales.nhs.uk/">Wales</a></li>
+      </ul>
+    </div>
+  </details>
+{% endblock %}

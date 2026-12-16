@@ -1,0 +1,32 @@
+{% extends "page-template.html" %}
+
+{% set fullWidthPage = false %}
+{% set pinkBackgroundPage = false %}
+{% set noPageHeading = true %}
+{% set pageName = "Call 999 now" %}
+
+{% block beforeContent %}
+{% endblock %}
+
+{% block pageIntro %}
+{% endblock %}
+
+{% block pageContent %}
+
+ <div class="nhsuk-u-reading-width">
+    <h1 class="nhsuk-heading-xl emergency-check-heading">Call 999 now</h1>
+    <div style="border-left:8px solid #d5281b; padding:30px 0px 10px 20px; margin-bottom:40px; margin-top:40px;">
+    <p><b>Your symptoms suggest you need emergency help.</b></p>
+    <p>The 999 operator will ask you some questions and check if you need an ambulance.</p>
+    <p>Tell the operator about any long-term conditions you might have, even if you do not think it's relevant.</p>
+    
+</div>
+   
+        <div class="emergency-call-now__accessibility">
+    <p>British Sign Language (BSL) speakers can <a href="https://999bsl.co.uk/">make a video call to 999</a>.</p>
+    <p>Deaf people can use 18000 to contact 999 using text relay.</p>
+
+   </div>
+   </div>
+
+{% endblock %}

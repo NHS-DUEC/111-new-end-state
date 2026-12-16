@@ -1,0 +1,63 @@
+{% extends "page-template.html" %}
+
+{% set pageName = "Check your symptoms" %}
+
+{% block beforeContent %}
+  {{ backLink({
+    href: "/triage/describe-symptoms",
+    text: "Back"
+  }) }}
+{% endblock %}
+
+{% block pageContent %}
+  {% from "nhsuk/components/button/macro.njk" import button %}
+  {% from "nhsuk/components/card/macro.njk" import card %}
+  {% from "nhsuk/components/summary-list/macro.njk" import summaryList %}
+<div class="nhsuk-inset-text">
+  <span class="nhsuk-u-visually-hidden">Information: </span>
+  <p>The questions will ask about the most concerning symptoms first.</p>
+  <ol>
+    <li>Sleep problems</li>
+    <li>Menopause</li>
+  </ol>
+</div>
+
+  <details class="nhsuk-details">
+  <summary class="nhsuk-details__summary">
+    <span class="nhsuk-details__summary-text">
+      What services might be able to help?
+    </span>
+  </summary>
+  <div class="nhsuk-details__text">
+     <p>Depending on your symptoms, we might advise you to:</p>
+  <ul>
+    <li>get help from 999 or A&amp;E in an emergency</li>
+    <li>go to an urgent treatment centre</li>
+    <li>contact an evening and weekend (out-of-hours) GP or your own surgery</li>
+    <li>book a callback from a nurse</li>
+    <li>see a pharmacist for help with a minor illness</li>
+    <li>look after yourself at home</li>
+  </ul>
+  </div>
+</details>  
+
+
+<br>
+ 
+
+
+  <form action="/triage/check-symptoms/question" method="post">
+    {% for topic in matchedTopics %}
+      <input type="hidden" name="_matchedTopics" value="{{ topic.id }}">
+    {% endfor %}
+    {% for symptom in reportedSymptoms %}
+      <input type="hidden" name="_reportedSymptoms" value="{{ symptom }}">
+    {% endfor %}
+    {% if reportedContext %}
+      <input type="hidden" name="_reportedContext" value="{{ reportedContext }}">
+    {% endif %}
+    {{ button({ text: "Next", classes: "check-symptoms-results__more-information nhsuk-u-margin-bottom-0" }) }}
+  </form>
+  <br>
+
+{% endblock %}

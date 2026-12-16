@@ -1,0 +1,37 @@
+{% extends "page-template.html" %}
+
+{% set pageName = "This is a prototype" %}
+
+{% block pageIntro %}
+  <p>Your symptoms have not been assessed. This prototype does not give medical advice or tell you what care to get.</p>
+{% endblock %}
+
+{% block pageContent %}
+  <p>The next step in this journey has not been built yet.</p>
+  {% if selectedSymptoms %}
+    <h2 class="nhsuk-heading-m">Selected symptoms</h2>
+    <ul>
+      {% for symptom in selectedSymptoms %}
+        <li>{{ symptom }}</li>
+      {% endfor %}
+    </ul>
+  {% elif showCheckSymptomsPlaceholders %}
+    <h2 class="nhsuk-heading-m">Selected symptoms</h2>
+    <ul>
+      <li>Example: Difficulty sleeping</li>
+      <li>Example: Menopause</li>
+    </ul>
+  {% endif %}
+  {% if additionalInformation %}
+    <h2 class="nhsuk-heading-m">Your answer</h2>
+    <p>{{ additionalInformation }}</p>
+  {% elif showCheckSymptomsPlaceholders %}
+    <h2 class="nhsuk-heading-m">Your answer</h2>
+    <p>Example: I have asthma</p>
+  {% endif %}
+  {% if reportedContext %}
+    <h2 class="nhsuk-heading-m">Other information you told us</h2>
+    <p>{{ reportedContext }}</p>
+  {% endif %}
+  <p><a href="{{ returnUrl or '/' }}">{{ returnText or "Return to the 111 online homepage" }}</a></p>
+{% endblock %}

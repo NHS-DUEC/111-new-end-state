@@ -1,0 +1,52 @@
+{% extends "page-template.html" %}
+
+{% set pageName = "Who needs help?" %}
+{% set noPageHeading = true %}
+
+{% block beforeContent %}
+  {{ backLink({
+    href: "/triage/check-its-not-an-emergency",
+    text: "Back"
+  }) }}
+{% endblock %}
+
+{% block pageContent %}
+  {% from "nhsuk/components/button/macro.njk" import button %}
+  {% from "nhsuk/components/error-summary/macro.njk" import errorSummary %}
+  {% from "nhsuk/components/radios/macro.njk" import radios %}
+
+  {% if selectionError %}
+    {{ errorSummary({
+      titleText: "There is a problem",
+      errorList: [
+        {
+          text: "Select who needs help",
+          href: "#who-needs-help"
+        }
+      ]
+    }) }}
+  {% endif %}
+
+  <form action="/triage/who-needs-help" method="post">
+    {{ radios({
+      idPrefix: "who-needs-help",
+      name: "_whoNeedsHelp",
+      fieldset: {
+        legend: {
+          text: "Who needs help?",
+          classes: "nhsuk-fieldset__legend--l",
+          isPageHeading: true
+        }
+      },
+      errorMessage: {
+        text: "Select who needs help"
+      } if selectionError else undefined,
+      items: [
+        { value: "me", text: "Me" },
+        { value: "someone-else", text: "Someone else" }
+      ]
+    }) }}
+
+    {{ button({ text: "Continue" }) }}
+  </form>
+{% endblock %}

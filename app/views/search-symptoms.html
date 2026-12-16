@@ -1,0 +1,76 @@
+{% extends "page-template.html" %}
+
+{% set pageName = "Search for the symptoms that are bothering you the most" %}
+{% set noPageHeading = true %}
+
+{% block beforeContent %}
+  {{ backLink({
+    href: "/triage/who-needs-help",
+    text: "Back"
+  }) }}
+{% endblock %}
+
+{% block pageContent %}
+  {% from "nhsuk/components/button/macro.njk" import button %}
+  {% from "nhsuk/components/error-summary/macro.njk" import errorSummary %}
+  {% from "nhsuk/components/search-input/macro.njk" import searchInput %}
+
+  {% if selectionError %}
+    {{ errorSummary({
+      titleText: "There is a problem",
+      errorList: [
+        {
+          text: "Select at least one symptom",
+          href: "#symptom-search"
+        }
+      ]
+    }) }}
+  {% endif %}
+
+  <form action="/triage/search-symptoms" method="post" id="symptom-search-form">
+    <h1 class="nhsuk-heading-xl" id="top">{{ pageName }}</h1>
+
+      <p>Choose the symptoms that are bothering you the most.</p>
+    
+
+    <div class="symptom-search-control">
+      {{ searchInput({
+        id: "symptom-search",
+        name: "searchTerm",
+        label: {
+          text: "Search symptoms",
+          classes: "nhsuk-u-visually-hidden"
+        },
+        button: {
+          type: "button",
+          ariaLabel: "Search symptoms"
+        }
+      }) }}
+    </div>
+       
+      <section class="selected-symptoms" aria-label="Selected symptoms" aria-live="polite">
+        <div class="selected-symptoms__content" id="selected-symptoms-content" tabindex="-1">
+        <p class="selected-symptoms__empty">None selected.</p>
+        <p id="selected-symptoms-count" hidden>0 symptoms selected</p>
+        <ul class="selected-symptoms__list" id="selected-symptoms-list"></ul>
+      </div>
+      </section>
+
+    <p class="nhsuk-u-visually-hidden" id="symptom-search-status" role="status" aria-live="polite"></p>
+    <p class="symptom-search-result-count" id="symptom-search-result-count" hidden></p>
+    <div id="symptom-search-results" class="symptom-search-results"></div>
+    <div id="selected-symptom-inputs"></div>
+    <p id="symptom-search-no-results" hidden>No symptoms match your search. Try another word.</p>
+
+    <p class="symptom-search-clear-link" id="symptom-search-clear-link" hidden><a href="#top">Clear search</a></p>
+
+    {{ button({ text: "Next", classes: "symptom-selection-next symptom-search-next" }) }}
+  </form>
+
+  <p>If you cannot find the right symptoms, you can:</p>
+  <ul>
+    <li><a href="/triage/select-symptoms">Search for them in our A to Z list</a></li>
+    <li><a href="/triage/describe-symptoms">Explain your problem</a></li>
+  </ul>
+  <script type="application/json" id="symptom-search-data">{{ topicsJson | safe }}</script>
+{% endblock %}
