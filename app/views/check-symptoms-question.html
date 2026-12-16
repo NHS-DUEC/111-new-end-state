@@ -36,6 +36,7 @@
 
     <p>For example, how long you have had your symptoms or anything you have already tried.</p>
 
+    <div class="symptom-description-field">
     {{ textarea({
       id: "additional-information",
       name: "_additionalInformation",
@@ -45,6 +46,21 @@
       },
       rows: 4
     }) }}
+
+      <span class="symptom-description-listening" role="status" aria-live="polite" hidden>
+        <span class="symptom-description-listening__dots" aria-hidden="true">
+          <span></span><span></span><span></span>
+        </span>
+        <span>Listening</span>
+      </span>
+      <button class="symptom-description-voice" type="button" aria-label="Start voice input" hidden>
+        <svg class="nhsuk-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <path d="M12 3a3 3 0 0 0-3 3v5a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3Z"/>
+          <path d="M6 11a6 6 0 0 0 12 0M12 17v4m-4 0h8" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"/>
+        </svg>
+      </button>
+    </div>
+    <p class="voice-input-status nhsuk-u-visually-hidden" role="status" aria-live="polite"></p>
 
     <div class="check-symptoms__actions">
       {{ button({

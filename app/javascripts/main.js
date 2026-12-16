@@ -460,11 +460,7 @@ if (symptomSearchForm instanceof HTMLFormElement &&
   }
 }
 
-const descriptionField = document.querySelector('#symptom-description')
-const voiceInputButton = document.querySelector('#voice-input-button')
-const voiceInputStatus = document.querySelector('#voice-input-status')
-const voiceInputIndicator = document.querySelector('#voice-input-indicator')
-
+const setUpVoiceInput = (descriptionField, voiceInputButton, voiceInputStatus, voiceInputIndicator) => {
 if (descriptionField instanceof HTMLTextAreaElement &&
     voiceInputButton instanceof HTMLButtonElement &&
     voiceInputStatus instanceof HTMLElement &&
@@ -617,4 +613,24 @@ if (descriptionField instanceof HTMLTextAreaElement &&
     voiceInputStatus.textContent =
       "This browser does not support built-in voice input. Use your device's dictation instead."
   }
+}
+}
+
+document.querySelectorAll('.symptom-description-field').forEach((field) => {
+  setUpVoiceInput(
+    field.querySelector('textarea'),
+    field.querySelector('.symptom-description-voice'),
+    field.querySelector('.voice-input-status') || field.nextElementSibling,
+    field.querySelector('.symptom-description-listening')
+  )
+})
+
+const legacyVoiceField = document.querySelector('#symptom-description')
+if (legacyVoiceField && !legacyVoiceField.closest('.symptom-description-field')) {
+  setUpVoiceInput(
+    legacyVoiceField,
+    document.querySelector('#voice-input-button'),
+    document.querySelector('#voice-input-status'),
+    document.querySelector('#voice-input-indicator')
+  )
 }
