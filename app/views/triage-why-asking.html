@@ -1,0 +1,15 @@
+{% if triageSymptoms.length %}
+  <details class="nhsuk-details">
+    <summary class="nhsuk-details__summary"><span class="nhsuk-details__summary-text">Why are we asking these questions?</span></summary>
+    <div class="nhsuk-details__text">
+      <p>We’re asking you questions based on the information you told us.</p>
+      <p>You told us you have:</p>
+      <ul>
+        {% for symptom in triageSymptoms %}
+          <li>{{ symptom | lower }}</li>
+        {% endfor %}
+      </ul>
+      <p>If something is not right you can <a href="{{ triageRestartUrl }}">restart or add more information</a>.</p>
+    </div>
+  </details>
+{% endif %}

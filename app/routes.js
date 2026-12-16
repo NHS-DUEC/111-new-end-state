@@ -187,6 +187,8 @@ router.post('/triage/check-symptoms/confirm', (req, res) => {
     ltc: longTermConditions,
     associated: toStringArray(req.body?._associatedSymptoms),
     statements: toStringArray(req.body?._statements),
+    symptoms: toStringArray(req.body?._reportedSymptoms),
+    restartUrl: toStringArray(req.body?._restartUrl)[0] || '/triage/describe-symptoms',
     answers: {}
   }
   const query = new URLSearchParams([
@@ -220,6 +222,13 @@ const parseTriageState = (value) => {
   }
 }
 
+const exposeTriageContext = (req, res, next) => {
+  const state = parseTriageState(req.body?._state)
+  res.locals.triageSymptoms = Array.isArray(state.symptoms) ? state.symptoms : []
+  res.locals.triageRestartUrl = typeof state.restartUrl === 'string' ? state.restartUrl : '/triage/describe-symptoms'
+  next()
+}
+
 const renderEyeStep = (res, state, step, extra = {}) => {
   const stateJson = JSON.stringify(state)
   if (step === 'outcome') {
@@ -238,7 +247,7 @@ const renderSleepStep = (res, state, step, extra = {}) => {
   res.render('sleep-triage-question.html', { question: sleepQuestions[step], step, stateJson, ...extra })
 }
 
-router.post('/triage/check-symptoms/start/next', (req, res) => {
+router.post('/triage/check-symptoms/start/next', exposeTriageContext, (req, res) => {
   const state = parseTriageState(req.body?._state)
   if ((state.topicIds || []).includes('eye-or-eyelid-problems')) {
     return renderEyeStep(res, { ...state, answers: {} }, 'injury')
@@ -264,7 +273,7 @@ router.post('/triage/check-symptoms/results/next', (req, res) => {
   })
 })
 
-router.post('/triage/eye', (req, res) => {
+router.post('/triage/eye', exposeTriageContext, (req, res) => {
   const state = parseTriageState(req.body?._state)
   const step = typeof req.body?._step === 'string' ? req.body._step : 'injury'
   const answers = { ...(state.answers || {}) }
@@ -291,7 +300,7 @@ router.post('/triage/eye', (req, res) => {
   renderEyeStep(res, { ...state, answers }, nextEyeStep(step, answer))
 })
 
-router.post('/triage/sleep', (req, res) => {
+router.post('/triage/sleep', exposeTriageContext, (req, res) => {
   const state = parseTriageState(req.body?._state)
   const step = typeof req.body?._step === 'string' ? req.body._step : 'age'
   const answers = { ...(state.answers || {}) }

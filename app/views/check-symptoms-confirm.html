@@ -54,6 +54,7 @@
     {% for condition in longTermConditions %}
       <input type="hidden" name="_longTermConditions" value="{{ condition }}">
     {% endfor %}
+    <input type="hidden" name="_restartUrl" value="{{ restartUrl or '/triage/describe-symptoms' }}">
     {% if reportedContext %}
       <input type="hidden" name="_reportedContext" value="{{ reportedContext }}">
     {% endif %}
