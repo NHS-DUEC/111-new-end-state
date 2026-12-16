@@ -1,15 +1,17 @@
 {% extends "page-template.html" %}
 
 {% set pageName = "What to do next" %}
+{% set prototypeGuide = "Sleep and menopause journey: select “Check your symptoms”." %}
 
 {% block beforeContent %}
   {{ backLink({
-    href: "/triage/describe-symptoms",
+    href: "javascript:history.back()",
     text: "Back"
   }) }}
 {% endblock %}
 
 {% block pageContent %}
+<div class="what-to-do-next">
   {% from "nhsuk/components/card/macro.njk" import card %}
 
 
@@ -23,7 +25,7 @@
       description: {
         text: "Answer questions about your symptoms and find out where to get help."
       },
-      href: "/triage/check-symptoms",
+      href: triageUrl or "/triage/check-symptoms/start",
       clickable: true,
       variant: "primary"
     }) }}
@@ -33,7 +35,7 @@
     {% for advice in adviceCards %}
       {{ card({
         heading: {
-          text: advice.title,
+          text: "Read about " + (advice.title | lower) + " on the NHS website",
           level: 3
         },
         description: {
@@ -46,14 +48,15 @@
   {% else %}
     {{ card({
       heading: {
-        text: "Get advice on the NHS website",
+        text: "Read about menopause on the NHS website",
         level: 3
       },
       description: {
         text: "Example advice card shown when no symptoms have been entered."
       },
-      href: "https://www.nhs.uk/symptoms/headaches/",
+      href: "https://www.nhs.uk/conditions/menopause-and-perimenopause/",
       clickable: true
     }) }}
   {% endif %}
+</div>
 {% endblock %}

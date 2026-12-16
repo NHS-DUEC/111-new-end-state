@@ -1,0 +1,24 @@
+{% extends "page-template.html" %}
+
+{% set pageName = "We’ll focus on your anxiety and low mood" %}
+{% set prototypeGuide = "Select Continue." %}
+
+{% block beforeContent %}
+  {{ backLink({
+    href: "javascript:history.back()",
+    text: "Back"
+  }) }}
+{% endblock %}
+
+{% block pageContent %}
+  {% from "nhsuk/components/button/macro.njk" import button %}
+
+  <p>Although menopause can affect sleep and mood, we have not identified other common menopause symptoms from your answers.</p>
+  <p>We’ll now focus on your anxiety and low mood.</p>
+
+  <form action="/triage/sleep" method="post">
+    <input type="hidden" name="_state" value="{{ stateJson }}">
+    <input type="hidden" name="_step" value="menopause-info">
+    {{ button({ text: "Continue" }) }}
+  </form>
+{% endblock %}

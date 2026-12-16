@@ -1,0 +1,25 @@
+{% extends "page-template.html" %}
+
+{% set pageName = "Get help today" %}
+{% set prototypeGuide = "Select See services that can help." %}
+{% set pageHeadingClass = "nhsuk-heading-xl" %}
+
+{% block beforeContent %}
+  {{ backLink({
+    href: "javascript:history.back()",
+    text: "Back"
+  }) }}
+{% endblock %}
+
+{% block pageContent %}
+  {% from "nhsuk/components/button/macro.njk" import button %}
+
+  {% for paragraph in paragraphs %}
+    <p>{{ paragraph }}</p>
+  {% endfor %}
+
+  <form action="/triage/eye/services" method="post">
+    <input type="hidden" name="_state" value="{{ stateJson }}">
+    {{ button({ text: "See services that can help" }) }}
+  </form>
+{% endblock %}

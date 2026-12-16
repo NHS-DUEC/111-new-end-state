@@ -1,0 +1,48 @@
+{% extends "page-template.html" %}
+
+{% set pageName = question.text %}
+{% set noPageHeading = true %}
+{% set eyeGuide = { injury: "I’m not sure", eyes: "One eye", duration: "1 to 3 days", lenses: "No" } %}
+{% set prototypeGuide = "Eye journey: select “" + eyeGuide[step] + "”." %}
+
+{% block beforeContent %}
+  {{ backLink({
+    href: "javascript:history.back()",
+    text: "Back"
+  }) }}
+{% endblock %}
+
+{% block pageContent %}
+  {% from "nhsuk/components/button/macro.njk" import button %}
+  {% from "nhsuk/components/radios/macro.njk" import radios %}
+
+  <form action="/triage/eye" method="post">
+    <input type="hidden" name="_state" value="{{ stateJson }}">
+    <input type="hidden" name="_step" value="{{ step }}">
+
+    {% set items = [] %}
+    {% for option in question.options %}
+      {% set items = (items.push({ value: option, text: option }), items) %}
+    {% endfor %}
+
+    {{ radios({
+      idPrefix: "answer",
+      name: "_answer",
+      fieldset: {
+        legend: {
+          text: question.text,
+          classes: "nhsuk-fieldset__legend--l",
+          isPageHeading: true
+        }
+      },
+      hint: {
+        text: question.explanation,
+        classes: "question-callout"
+      } if question.explanation,
+      errorMessage: { text: "Select an answer" } if answerError,
+      items: items
+    }) }}
+
+    {{ button({ text: "Continue" }) }}
+  </form>
+{% endblock %}

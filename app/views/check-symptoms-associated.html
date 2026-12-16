@@ -1,0 +1,51 @@
+{% extends "page-template.html" %}
+
+{% set pageName = "For your " + group.name + ", do you have any of the following?" %}
+{% set prototypeGuide = "Eye journey: tick “discharge from the eye” and “red or bloodshot eyes”." %}
+{% set noPageHeading = true %}
+
+{% block beforeContent %}
+  {{ backLink({
+    href: ("javascript:history.back()" if groupIndex > 0 else (backUrl or "/triage/search-symptoms")),
+    text: "Back"
+  }) }}
+{% endblock %}
+
+{% block pageContent %}
+  {% from "nhsuk/components/button/macro.njk" import button %}
+  {% from "nhsuk/components/checkboxes/macro.njk" import checkboxes %}
+
+  <form action="/triage/check-symptoms/associated/next" method="post">
+    {% for symptom in selectedSymptoms %}
+      <input type="hidden" name="_selectedSymptoms" value="{{ symptom.id }}">
+    {% endfor %}
+    {% for item in associatedSymptoms %}
+      <input type="hidden" name="_associatedSymptoms" value="{{ item }}">
+    {% endfor %}
+    <input type="hidden" name="_backUrl" value="{{ backUrl }}">
+    <input type="hidden" name="_groupIndex" value="{{ groupIndex }}">
+
+    {% set items = [] %}
+    {% for option in group.options %}
+      {% set items = (items.push({ value: option, text: option }), items) %}
+    {% endfor %}
+    {% set items = (items.push({ divider: "or" }), items) %}
+    {% set items = (items.push({ value: "none", text: "I don’t have any of these", behaviour: "exclusive" }), items) %}
+
+    {{ checkboxes({
+      idPrefix: "associated-" + group.id,
+      name: "_newAssociated",
+      fieldset: {
+        legend: {
+          text: pageName,
+          classes: "nhsuk-fieldset__legend--l",
+          isPageHeading: true
+        }
+      },
+      hint: { text: "Tick all that apply." },
+      items: items
+    }) }}
+
+    {{ button({ text: "Continue" }) }}
+  </form>
+{% endblock %}

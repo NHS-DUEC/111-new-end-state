@@ -1,0 +1,42 @@
+{% extends "page-template.html" %}
+
+{% set pageName = "Send care advice links" if not sent else "Links sent" %}
+{% set noPageHeading = not sent %}
+
+{% block beforeContent %}
+  {{ backLink({
+    href: "javascript:history.back()",
+    text: "Back"
+  }) }}
+{% endblock %}
+
+{% block pageContent %}
+  {% from "nhsuk/components/button/macro.njk" import button %}
+  {% from "nhsuk/components/radios/macro.njk" import radios %}
+  {% from "nhsuk/components/input/macro.njk" import input %}
+
+  {% if sent %}
+    <p>We have sent the links to {{ destination }}.</p>
+    <p><a href="/triage/sleep/advice">Back to care advice</a></p>
+  {% else %}
+    <form action="/triage/sleep/advice/send" method="post" novalidate>
+      {% set phoneHtml %}
+        {{ input({ id: "phone", name: "phone", label: { text: "Mobile phone number" }, type: "tel", autocomplete: "tel", classes: "nhsuk-input--width-20", value: phone, errorMessage: { text: error } if error and method == "phone" }) }}
+      {% endset %}
+      {% set emailHtml %}
+        {{ input({ id: "email", name: "email", label: { text: "Email address" }, type: "email", autocomplete: "email", spellcheck: false, value: email, errorMessage: { text: error } if error and method == "email" }) }}
+      {% endset %}
+      {{ radios({
+        idPrefix: "method",
+        name: "method",
+        fieldset: { legend: { text: "How would you like us to send the links?", classes: "nhsuk-fieldset__legend--l", isPageHeading: true } },
+        errorMessage: { text: error } if error and not method,
+        items: [
+          { value: "phone", text: "Text message", checked: method == "phone", conditional: { html: phoneHtml } },
+          { value: "email", text: "Email", checked: method == "email", conditional: { html: emailHtml } }
+        ]
+      }) }}
+      {{ button({ text: "Send links" }) }}
+    </form>
+  {% endif %}
+{% endblock %}

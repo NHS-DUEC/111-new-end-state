@@ -1,0 +1,57 @@
+{% extends "page-template.html" %}
+
+{% set pageName = "Services that can help" %}
+{% set pageHeadingClass = "nhsuk-heading-xl" %}
+
+{% block beforeContent %}
+  {{ backLink({
+    href: "javascript:history.back()",
+    text: "Back"
+  }) }}
+{% endblock %}
+
+{% block pageContent %}
+  {% from "nhsuk/components/card/macro.njk" import card %}
+  <div class="service-priority">Get help within the next few days</div>
+
+  <p>Showing <b>2</b> services available in NR2 3PB.<br>
+  <a href="#">Change my location</a></p>
+
+  <div class="app-section-break app-section-break--thin-wide"></div>
+  <section class="service-result">
+    <h2 class="nhsuk-heading-m">Online mental health service</h2>
+    <p>NHS Talking Therapies</p>
+    <p>Open today: 9:00am until 5:00pm</p>
+    {{ actionLink({ text: "Use this online service", href: "#" }) }}
+    <p>hub.gmintegratedcare.org.uk</p>
+  </section>
+
+  <div class="app-section-break app-section-break--thin-wide"></div>
+  <section class="service-result">
+    <h2 class="nhsuk-heading-m">Your GP surgery</h2>
+    <p>Your doctor can provide help and support for mental health issues. They can also refer you to specialist services if needed.</p>
+    <p>Find out <a href="https://www.nhs.uk/nhs-services/gps/how-to-register-with-a-gp-surgery/?id=111Website">how to register with a GP surgery</a> if you do not already have one.</p>
+  </section>
+
+    <div class="app-section-break"></div>
+  <h3>Support and advice</h3>
+  <section class="service-result">
+    <p>Anyone over the age of 18 can self-refer to <a href="https://www.nhs.uk/mental-health/talking-therapies-medicine-treatments/talking-therapies-and-counselling/nhs-talking-therapies/" target="_blank" rel="noopener noreferrer">NHS talking therapies services</a> for common mental health issues like stress, anxiety or depression.</p>
+    <p>These services can also help:</p>
+    <ul>
+      <li><a href="https://www.mind.org.uk/">Mind</a> provides a range of support</li>
+      <li><a href="https://giveusashout.org/">SHOUT</a> for help by text on mobiles</li>
+      <li><a href="https://www.samaritans.org/">Samaritans</a> by phone or webchat</li>
+      <li><a href="https://www.mindout.org.uk/">Mindout</a> for LGBTQ communities</li>
+    </ul>
+  </section>
+   <div class="app-section-break app-section-break--thin-wide"></div>
+  
+  {{ card({
+    heading: { text: "View care advice about your symptoms", level: 3 },
+    description: { text: "There is information about your symptoms on the NHS website." },
+    href: "/triage/sleep/advice",
+    clickable: true,
+    variant: "secondary"
+  }) }}
+{% endblock %}

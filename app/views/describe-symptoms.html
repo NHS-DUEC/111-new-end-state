@@ -1,6 +1,7 @@
 {% extends "page-template.html" %}
 
 {% set pageName = "Tell us about your problem" %}
+{% set prototypeGuide = "Sleep and menopause journey: enter “I’m really struggling to sleep and keep waking up during the night. I’m wondering if it might be menopause related as I’ve heard that can cause sleep problems”." %}
 
 {% block beforeContent %}
   {{ backLink({
@@ -26,7 +27,7 @@
     }) }}
   {% endif %}
 
-  <form action="{{ summaryAction or '/triage/symptom-summary' }}" method="post">
+  <form class="check-symptoms-form" action="{{ summaryAction or '/triage/symptom-summary' }}" method="post">
     <p>You can tell us what symptoms you have and what you think has caused them.</p>
     <div class="symptom-description-field">
       {{ textarea({

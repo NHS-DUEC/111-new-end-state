@@ -1,0 +1,41 @@
+{% extends "page-template.html" %}
+
+{% set pageName = "Care advice about your symptoms" %}
+
+{% block beforeContent %}
+  {{ backLink({
+    href: "javascript:history.back()",
+    text: "Back"
+  }) }}
+{% endblock %}
+
+{% block pageContent %}
+  {% from "nhsuk/components/card/macro.njk" import card %}
+  {% from "nhsuk/components/button/macro.njk" import button %}
+
+  <p>There is information about your symptoms on the NHS website.</p>
+
+  {{ card({
+    heading: { text: "Mental health", level: 3 },
+    description: { text: "Find out about common mental health problems, how to look after your wellbeing and where to get support." },
+    href: "https://www.nhs.uk/mental-health/",
+    clickable: true,
+    variant: "secondary"
+  }) }}
+  {{ card({
+    heading: { text: "Insomnia", level: 3 },
+    description: { text: "Find out about insomnia, how to improve your sleep and when to get help." },
+    href: "https://www.nhs.uk/conditions/insomnia/",
+    clickable: true,
+    variant: "secondary"
+  }) }}
+  {{ card({
+    heading: { text: "Menopause", level: 3 },
+    description: { text: "Find out about menopause, how to ease symptoms, treatment and when to seek help." },
+    href: "https://www.nhs.uk/conditions/menopause-and-perimenopause/",
+    clickable: true,
+    variant: "secondary"
+  }) }}
+
+  <a class="nhsuk-button nhsuk-button--secondary" href="/triage/sleep/advice/send" role="button" draggable="false">Send these links to my phone or email</a>
+{% endblock %}

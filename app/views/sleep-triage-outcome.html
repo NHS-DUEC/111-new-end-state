@@ -1,0 +1,24 @@
+{% extends "page-template.html" %}
+
+{% set pageName = "Get help within the next few days" %}
+{% set prototypeGuide = "Select See services that can help." %}
+{% set pageHeadingClass = "nhsuk-heading-xl" %}
+
+{% block beforeContent %}
+  {{ backLink({
+    href: "javascript:history.back()",
+    text: "Back"
+  }) }}
+{% endblock %}
+
+{% block pageContent %}
+  {% from "nhsuk/components/button/macro.njk" import button %}
+
+  <p>Your answers suggest that low mood may be affecting your sleep and wellbeing.</p>
+  <p>Although sleep difficulties can have several causes, including menopause, we have not identified other common menopause symptoms from the information you’ve provided.</p>
+
+  <form action="/triage/sleep/services" method="post">
+    <input type="hidden" name="_state" value="{{ stateJson }}">
+    {{ button({ text: "See services that can help" }) }}
+  </form>
+{% endblock %}

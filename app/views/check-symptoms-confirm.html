@@ -1,0 +1,66 @@
+{% extends "page-template.html" %}
+
+{% set pageName = "Is this right?" %}
+{% set prototypeGuide = "Check the summary, then select Continue." %}
+
+{% block beforeContent %}
+  {{ backLink({
+    href: "javascript:history.back()",
+    text: "Back"
+  }) }}
+{% endblock %}
+
+{% block pageContent %}
+  {% from "nhsuk/components/button/macro.njk" import button %}
+
+  <h2 class="nhsuk-heading-m">You want to get help for:</h2>
+  <ul class="nhsuk-list check-symptoms-confirm__list">
+    {% for symptom in symptomTitles %}
+      <li>{{ symptom }}</li>
+    {% endfor %}
+  </ul>
+
+  {% if longTermConditions.length %}
+    <h2 class="nhsuk-heading-m">Long term conditions:</h2>
+    <ul class="nhsuk-list check-symptoms-confirm__list">
+      {% for condition in longTermConditions %}
+        <li>{{ condition }}</li>
+      {% endfor %}
+    </ul>
+  {% endif %}
+
+  {% if additionalStatements.length %}
+    <h2 class="nhsuk-heading-m">Additional information:</h2>
+    <ul class="nhsuk-list check-symptoms-confirm__list">
+      {% for statement in additionalStatements %}
+        <li>{{ statement }}</li>
+      {% endfor %}
+    </ul>
+  {% endif %}
+
+  <form action="/triage/check-symptoms/confirm" method="post">
+    {% for id in selectedIds %}
+      <input type="hidden" name="_selectedSymptoms" value="{{ id }}">
+    {% endfor %}
+    {% for symptom in reportedSymptoms %}
+      <input type="hidden" name="_reportedSymptoms" value="{{ symptom }}">
+    {% endfor %}
+    {% for item in associatedSymptoms %}
+      <input type="hidden" name="_associatedSymptoms" value="{{ item }}">
+    {% endfor %}
+    {% for item in statements %}
+      <input type="hidden" name="_statements" value="{{ item }}">
+    {% endfor %}
+    {% for condition in longTermConditions %}
+      <input type="hidden" name="_longTermConditions" value="{{ condition }}">
+    {% endfor %}
+    {% if reportedContext %}
+      <input type="hidden" name="_reportedContext" value="{{ reportedContext }}">
+    {% endif %}
+    {{ button({ text: "Continue", classes: "nhsuk-u-margin-bottom-5" }) }}
+  </form>
+
+  <p>
+    <a class="nhsuk-button nhsuk-button--secondary" href="{{ restartUrl or '/triage/describe-symptoms' }}">Restart/add more information</a>
+  </p>
+{% endblock %}

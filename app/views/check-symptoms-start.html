@@ -1,0 +1,32 @@
+{% extends "page-template.html" %}
+
+{% set pageName = "Check your symptoms" %}
+{% set prototypeGuide = "Select Start now." %}
+{% set pageHeadingClass = "nhsuk-heading-xl" %}
+
+{% block beforeContent %}
+  {{ backLink({
+    href: "javascript:history.back()",
+    text: "Back"
+  }) }}
+{% endblock %}
+
+{% block pageContent %}
+  {% from "nhsuk/components/button/macro.njk" import button %}
+
+  <p>We will now ask you questions about your symptoms to identify the right support.</p>
+
+  <p>Some questions might not seem relevant, but they help us rule things out.</p>
+
+  {% if longTermConditions.length %}
+    {% set conditionsText %}{% for condition in longTermConditions %}{{ condition }}{% if loop.revindex == 2 %} and {% elif not loop.last %}, {% endif %}{% endfor %}{% endset %}
+    <p>You’ve told us that you have {{ conditionsText }}. We’ll consider {{ "this condition" if longTermConditions.length == 1 else "these conditions" }} alongside your symptoms and focus on what is most relevant to your current problem.</p>
+  {% endif %}
+
+  <p>You will not get a diagnosis, but we will tell you where to get help.</p>
+
+  <form action="/triage/check-symptoms/start/next" method="post">
+    <input type="hidden" name="_state" value="{{ stateJson }}">
+    {{ button({ text: "Start now" }) }}
+  </form>
+{% endblock %}

@@ -1,6 +1,7 @@
 {% extends "page-template.html" %}
 
 {% set pageName = "Select the symptoms that are bothering you the most" %}
+{% set prototypeGuide = "Eye journey: select “Eye or eyelid problems”." %}
 {% set noPageHeading = true %}
 
 {% block beforeContent %}
@@ -28,7 +29,7 @@
   {% endif %}
 
   <form action="/triage/select-symptoms" method="post" id="symptom-selection-form">
-    <h1 class="nhsuk-heading-xl" id="top">{{ pageName }}</h1>
+    <h1 class="nhsuk-heading-l" id="top">{{ pageName }}</h1>
     <section class="selected-symptoms" aria-labelledby="selected-symptoms-heading" aria-live="polite">
       <h2 class="nhsuk-heading-s" id="selected-symptoms-heading" tabindex="-1">Selected symptoms</h2>
       <div class="selected-symptoms__content" id="selected-symptoms-content">

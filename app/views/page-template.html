@@ -14,7 +14,7 @@
   {% endif %}
 
   {% if noPageHeading !== true %}
-    <h1 class="nhsuk-heading-xl">{{ pageName }}</h1>
+    <h1 class="{{ pageHeadingClass or 'nhsuk-heading-l' }}">{{ pageName }}</h1>
   {% endif %}
 
   {% block pageIntro %}{% endblock %}

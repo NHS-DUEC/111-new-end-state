@@ -22,6 +22,11 @@
       href: "/"
     }
   }) }}
+  {% if prototypeGuide %}
+    <div class="prototype-guide-bar">
+      <div class="nhsuk-width-container"><strong>Prototype guide:</strong> {{ prototypeGuide }}</div>
+    </div>
+  {% endif %}
 {% endblock %}
 
 

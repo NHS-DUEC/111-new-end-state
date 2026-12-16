@@ -3,6 +3,11 @@ import express from 'express'
 import { symptomTopics } from './data/symptom-topics.js'
 import { summarizeSymptomDescription } from './data/snomed-symptom-matcher.js'
 import { matchEmergencySymptoms } from './data/emergency-symptom-matcher.js'
+import { interpretAnswers } from './data/interpret-answers.js'
+import { getAssociatedSymptomGroups } from './data/associated-symptoms.js'
+import { getNextStepOptions } from './data/triage-routing.js'
+import { buildEyeOutcome, eyeQuestions, nextEyeStep } from './data/eye-triage.js'
+import { nextSleepStep, sleepQuestions } from './data/sleep-triage.js'
 import { getNhsSymptomAdvice } from './data/nhs-symptom-advice.js'
 import { emergencyConditions, getEmergencyConditions } from './data/emergency-check-topics.js'
 
@@ -129,15 +134,230 @@ router.post('/triage/check-symptoms/next', (req, res) => {
     ? req.body._additionalInformation.trim()
     : ''
 
+  const longTermConditions = typeof req.body?._longTermConditions === 'string'
+    ? req.body._longTermConditions.trim()
+    : ''
+
+  if (matchEmergencySymptoms(additionalInformation).length > 0) {
+    return res.render('call-999-now.html')
+  }
+
+  const interpreted = interpretAnswers({
+    description: typeof req.body?._description === 'string' ? req.body._description : '',
+    longTermConditions,
+    additionalInformation
+  })
+  const associatedSymptoms = (Array.isArray(req.body?._associatedSymptoms)
+    ? req.body._associatedSymptoms
+    : [req.body?._associatedSymptoms]).filter((item) => typeof item === 'string' && item)
+  const baseSymptoms = req.body?._flow === 'describe' && reportedSymptoms.length > 0
+    ? []
+    : selectedSymptoms
+  const symptomTitles = [...new Map(
+    [...baseSymptoms, ...associatedSymptoms, ...interpreted.symptoms]
+      .map((title) => [title.toLowerCase(), title])
+  ).values()]
+
+  return res.render('check-symptoms-confirm.html', {
+    associatedSymptoms,
+    statements: interpreted.additionalStatements,
+    selectedIds: [...new Set([...selectedIds, ...interpreted.topicIds])],
+    reportedSymptoms: symptomTitles.length > 0 ? symptomTitles : reportedSymptoms,
+    reportedContext,
+    symptomTitles: symptomTitles.length > 0 ? symptomTitles : reportedSymptoms,
+    longTermConditions: interpreted.longTermConditions,
+    additionalStatements: interpreted.additionalStatements,
+    restartUrl: ['/triage/search-symptoms', symptomSearchPaths.current, '/triage/describe-symptoms'].includes(req.body?._backUrl)
+      ? req.body._backUrl
+      : '/triage/describe-symptoms'
+  })
+})
+
+const toStringArray = (value) => Array.isArray(value)
+  ? value.filter((item) => typeof item === 'string' && item)
+  : typeof value === 'string' && value ? [value] : []
+
+router.post('/triage/check-symptoms/confirm', (req, res) => {
+  const topicIds = toStringArray(req.body?._selectedSymptoms)
+  const topics = symptomTopics.filter(({ id }) => topicIds.includes(id))
+  const longTermConditions = toStringArray(req.body?._longTermConditions)
+  const { offerBoth, adviceCards } = getNextStepOptions(topics)
+  const triageState = {
+    topicIds,
+    ltc: longTermConditions,
+    associated: toStringArray(req.body?._associatedSymptoms),
+    statements: toStringArray(req.body?._statements),
+    answers: {}
+  }
+  const query = new URLSearchParams([
+    ...longTermConditions.map((condition) => ['ltc', condition]),
+    ['state', JSON.stringify(triageState)]
+  ]).toString()
+
+  if (offerBoth) {
+    return res.render('what-to-do-next.html', {
+      adviceCards,
+      triageUrl: '/triage/check-symptoms/start?' + query
+    })
+  }
+
+  res.render('check-symptoms-start.html', { longTermConditions, stateJson: JSON.stringify(triageState) })
+})
+
+router.get('/triage/check-symptoms/start', (req, res) => {
+  res.render('check-symptoms-start.html', {
+    longTermConditions: toStringArray(req.query.ltc),
+    stateJson: typeof req.query.state === 'string' ? req.query.state : ''
+  })
+})
+
+const parseTriageState = (value) => {
+  try {
+    const parsed = JSON.parse(value)
+    return parsed && typeof parsed === 'object' ? parsed : {}
+  } catch {
+    return {}
+  }
+}
+
+const renderEyeStep = (res, state, step, extra = {}) => {
+  const stateJson = JSON.stringify(state)
+  if (step === 'outcome') {
+    return res.render('eye-triage-outcome.html', { paragraphs: buildEyeOutcome(state), stateJson })
+  }
+  if (step === 'injury-detail') {
+    return res.render('eye-triage-detail.html', { stateJson })
+  }
+  res.render('eye-triage-question.html', { question: eyeQuestions[step], step, stateJson, ...extra })
+}
+
+const renderSleepStep = (res, state, step, extra = {}) => {
+  const stateJson = JSON.stringify(state)
+  if (step === 'menopause-info') return res.render('sleep-triage-info.html', { stateJson })
+  if (step === 'outcome') return res.render('sleep-triage-outcome.html', { stateJson })
+  res.render('sleep-triage-question.html', { question: sleepQuestions[step], step, stateJson, ...extra })
+}
+
+router.post('/triage/check-symptoms/start/next', (req, res) => {
+  const state = parseTriageState(req.body?._state)
+  if ((state.topicIds || []).includes('eye-or-eyelid-problems')) {
+    return renderEyeStep(res, { ...state, answers: {} }, 'injury')
+  }
+
+  if ((state.topicIds || []).includes('sleep-problems')) {
+    return renderSleepStep(res, { ...state, answers: {} }, 'age')
+  }
+
   res.render('prototype-next-step.html', {
     pageName: 'This is a prototype',
-    returnUrl: '/triage/check-symptoms',
-    returnText: 'Return to this question',
-    selectedSymptoms: reportedSymptoms.length > 0 ? reportedSymptoms : selectedSymptoms,
-    reportedContext,
-    additionalInformation,
+    returnUrl: '/triage/describe-symptoms',
+    returnText: 'Start again'
+  })
+})
+
+router.post('/triage/check-symptoms/results/next', (req, res) => {
+  res.render('prototype-next-step.html', {
+    pageName: 'This is a prototype',
+    returnUrl: '/triage/describe-symptoms',
+    returnText: 'Start again',
     showCheckSymptomsPlaceholders: true
   })
+})
+
+router.post('/triage/eye', (req, res) => {
+  const state = parseTriageState(req.body?._state)
+  const step = typeof req.body?._step === 'string' ? req.body._step : 'injury'
+  const answers = { ...(state.answers || {}) }
+
+  if (step === 'injury-detail') {
+    const text = typeof req.body?._answer === 'string' ? req.body._answer.trim() : ''
+    if (req.body?._action !== 'skip' && text) {
+      if (matchEmergencySymptoms(text).length > 0) return res.render('call-999-now.html')
+      answers.injuryDetail = text
+    }
+    return renderEyeStep(res, { ...state, answers }, nextEyeStep(step))
+  }
+
+  const question = eyeQuestions[step]
+  const answer = req.body?._answer
+  if (!question) return res.redirect('/triage/check-symptoms/start')
+  if (typeof answer !== 'string' || !question.options.includes(answer)) {
+    return res.status(400).render('eye-triage-question.html', {
+      question, step, stateJson: JSON.stringify(state), answerError: true
+    })
+  }
+
+  answers[step] = answer
+  renderEyeStep(res, { ...state, answers }, nextEyeStep(step, answer))
+})
+
+router.post('/triage/sleep', (req, res) => {
+  const state = parseTriageState(req.body?._state)
+  const step = typeof req.body?._step === 'string' ? req.body._step : 'age'
+  const answers = { ...(state.answers || {}) }
+
+  if (step === 'menopause-info') return renderSleepStep(res, state, nextSleepStep(step, answers))
+
+  const question = sleepQuestions[step]
+  if (!question) return res.redirect('/triage/check-symptoms/start')
+  const raw = req.body?._answer
+  let answer
+  let error = ''
+
+  if (question.type === 'age') {
+    const age = typeof raw === 'string' ? raw.trim() : ''
+    if (!/^\d{1,3}$/.test(age) || Number(age) > 120) error = 'Enter your age in years, for example 55'
+    answer = age
+  } else if (question.type === 'checkboxes') {
+    const chosen = (Array.isArray(raw) ? raw : raw ? [raw] : []).filter((item) => question.options.includes(item) || item === question.noneOption)
+    if (chosen.length === 0) error = 'Select a symptom or “None of these”'
+    answer = chosen.includes(question.noneOption) ? [question.noneOption] : chosen
+  } else {
+    if (typeof raw !== 'string' || !question.options.includes(raw)) error = 'Select an answer'
+    answer = raw
+  }
+
+  if (error) {
+    return res.status(400).render('sleep-triage-question.html', { question, step, stateJson: JSON.stringify(state), error, value: raw })
+  }
+
+  answers[step] = answer
+  if (step === 'selfharm' && answer === 'Yes') return res.render('call-999-now.html')
+  renderSleepStep(res, { ...state, answers }, nextSleepStep(step, answers))
+})
+
+router.get('/triage/sleep/advice', (req, res) => {
+  res.render('sleep-triage-advice.html')
+})
+
+router.get('/triage/sleep/advice/send', (req, res) => {
+  res.render('sleep-triage-advice-send.html')
+})
+
+router.post('/triage/sleep/advice/send', (req, res) => {
+  const method = req.body?.method
+  const phone = typeof req.body?.phone === 'string' ? req.body.phone.trim() : ''
+  const email = typeof req.body?.email === 'string' ? req.body.email.trim() : ''
+  const page = 'sleep-triage-advice-send.html'
+
+  if (method !== 'phone' && method !== 'email') {
+    return res.status(400).render(page, { error: 'Select how you want to receive the links' })
+  }
+  if (method === 'phone' && !/^\+?[\d\s()-]{10,15}$/.test(phone)) {
+    return res.status(400).render(page, { method, phone, email, error: 'Enter a mobile phone number, like 07700 900 982' })
+  }
+  if (method === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    return res.status(400).render(page, { method, phone, email, error: 'Enter an email address in the correct format, like name@example.com' })
+  }
+  res.render(page, { sent: true, destination: method === 'phone' ? phone : email })
+})
+
+router.post('/triage/sleep/services', (req, res) => {
+  res.render('sleep-triage-services.html')
+})
+
+router.post('/triage/eye/services', (req, res) => {
+  res.render('eye-triage-services.html')
 })
 
 router.get('/triage/who-needs-help', (req, res) => {
@@ -190,6 +410,18 @@ const renderSymptomSummary = (req, res, view) => {
     matchedTopics: summary.matchedTopics,
     matchedMainProblems: summary.matches.mainProblems,
     matchedSignificantFindings: summary.matches.significantFindings
+  }
+
+  if (view === 'symptom-summary-v2.html') {
+    return res.render('check-symptoms-long-term-conditions.html', {
+      ...viewData,
+      selectedSymptoms: summary.matchedTopics,
+      reportedSymptoms: summary.symptoms.map(({ text }) => text),
+      reportedContext: summary.context || '',
+      flow: 'describe',
+      description,
+      backUrl: '/triage/describe-symptoms'
+    })
   }
 
   res.render(view, viewData)
@@ -245,6 +477,36 @@ router.post('/triage/symptom-summary/next-cards', (req, res) => {
   })
 })
 
+router.post('/triage/check-symptoms/long-term-conditions/next', (req, res) => {
+  const toArray = (value) => Array.isArray(value)
+    ? value.filter((item) => typeof item === 'string')
+    : typeof value === 'string' ? [value] : []
+  const topicIds = toArray(req.body?._selectedSymptoms)
+  const longTermConditions = req.body?._skip !== 'skip' &&
+    typeof req.body?._longTermConditions === 'string'
+    ? req.body._longTermConditions.trim()
+    : ''
+
+  if (matchEmergencySymptoms(longTermConditions).length > 0) {
+    return res.render('call-999-now.html')
+  }
+
+  res.render('check-symptoms-question.html', {
+    selectedSymptoms: symptomTopics.filter(({ id }) => topicIds.includes(id)),
+    reportedSymptoms: toArray(req.body?._reportedSymptoms),
+    reportedContext: typeof req.body?._reportedContext === 'string' ? req.body._reportedContext : '',
+    longTermConditions,
+    associatedSymptoms: toArray(req.body?._associatedSymptoms),
+    description: typeof req.body?._description === 'string' ? req.body._description : '',
+    flow: req.body?._flow === 'describe' ? 'describe' : '',
+    backUrl: typeof req.body?._backUrl === 'string' ? req.body._backUrl : ''
+  })
+})
+
+router.get('/triage/check-symptoms/long-term-conditions', (req, res) => {
+  res.render('check-symptoms-long-term-conditions.html')
+})
+
 router.post('/triage/check-symptoms/question', (req, res) => {
   const submittedTopicIds = req.body?._matchedTopics
   const topicIds = Array.isArray(submittedTopicIds)
@@ -259,7 +521,7 @@ router.post('/triage/check-symptoms/question', (req, res) => {
       ? [submittedSymptoms]
       : []
 
-  res.render('check-symptoms-question.html', {
+  res.render('check-symptoms-long-term-conditions.html', {
     selectedSymptoms: symptomTopics.filter(({ id }) => topicIds.includes(id)),
     reportedSymptoms,
     reportedContext: typeof req.body?._reportedContext === 'string'
@@ -277,9 +539,22 @@ router.post('/triage/symptom-summary-v1/next', (req, res) => {
   })
 })
 
+function renderAfterEmergencyCheck (res, selectedTopics, backUrl) {
+  const associatedGroups = getAssociatedSymptomGroups(selectedTopics)
+  res.render(associatedGroups.length ? 'check-symptoms-associated.html' : 'check-symptoms-long-term-conditions.html', {
+    selectedSymptoms: selectedTopics,
+    group: associatedGroups[0],
+    groupIndex: 0,
+    backUrl
+  })
+}
+
 function renderAfterSelection (res, selectedTopics, backUrl) {
   const conditions = getEmergencyConditions(selectedTopics.map(({ id }) => id))
-  res.render(conditions.length ? 'check-its-not-an-emergency.html' : 'check-symptoms-question.html', {
+  if (!conditions.length) {
+    return renderAfterEmergencyCheck(res, selectedTopics, backUrl)
+  }
+  res.render('check-its-not-an-emergency.html', {
     selectedSymptoms: selectedTopics,
     emergencyConditions: conditions,
     backUrl
@@ -353,9 +628,43 @@ router.post('/triage/check-its-not-an-emergency/next', (req, res) => {
     ? req.body._backUrl
     : symptomSearchPaths.current
 
-  res.render('check-symptoms-question.html', {
+  renderAfterEmergencyCheck(res, selectedTopics, backUrl)
+})
+
+router.post('/triage/check-symptoms/associated/next', (req, res) => {
+  const toArray = (value) => Array.isArray(value)
+    ? value.filter((item) => typeof item === 'string')
+    : typeof value === 'string' ? [value] : []
+  const topicIds = toArray(req.body?._selectedSymptoms)
+  const selectedTopics = symptomTopics.filter(({ id }) => topicIds.includes(id))
+  const groups = getAssociatedSymptomGroups(selectedTopics)
+  const groupIndex = Number.parseInt(req.body?._groupIndex, 10) || 0
+  const currentGroup = groups[groupIndex]
+  const previous = toArray(req.body?._associatedSymptoms)
+  const answered = toArray(req.body?._newAssociated)
+  const added = answered.includes('none') || !currentGroup
+    ? []
+    : answered.filter((option) => currentGroup.options.includes(option))
+  const associatedSymptoms = [...new Set([...previous, ...added])]
+  const backUrl = ['/triage/search-symptoms', symptomSearchPaths.current].includes(req.body?._backUrl)
+    ? req.body._backUrl
+    : symptomSearchPaths.current
+
+  if (groups[groupIndex + 1]) {
+    return res.render('check-symptoms-associated.html', {
+      selectedSymptoms: selectedTopics,
+      group: groups[groupIndex + 1],
+      groupIndex: groupIndex + 1,
+      associatedSymptoms,
+      backUrl
+    })
+  }
+
+  res.render('check-symptoms-long-term-conditions.html', {
     selectedSymptoms: selectedTopics,
-    backUrl
+    associatedSymptoms,
+    backUrl,
+    backLinkHref: groups.length ? 'javascript:history.back()' : ''
   })
 })
 

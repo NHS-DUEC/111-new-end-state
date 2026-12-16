@@ -1,0 +1,67 @@
+{% extends "page-template.html" %}
+
+{% set pageName = "Services that can help" %}
+{% set pageHeadingClass = "nhsuk-heading-xl" %}
+
+{% block beforeContent %}
+  {{ backLink({
+    href: "javascript:history.back()",
+    text: "Back"
+  }) }}
+{% endblock %}
+
+{% block pageContent %}
+  <div class="service-priority">Get help today</div>
+
+  <p>Showing <b>3</b> services available in NR2 3PB.<br>
+  <a href="#">Change my location</a></p>
+
+  <div class="app-section-break app-section-break--thin-wide"></div>
+  <section class="service-result">
+    <h2 class="nhsuk-heading-m">Optician</h2>
+    <p>Vision Express Opticians</p>
+    <details class="nhsuk-details">
+      <summary class="nhsuk-details__summary"><span class="nhsuk-details__summary-text">How can an optician help?</span></summary>
+      <div class="nhsuk-details__text">Opticians can examine your eyes and advise on or treat many eye problems.</div>
+    </details>
+    <p>Open today: 9:00am until 5:30pm</p>
+    <p>0.6 miles away</p>
+    {{ actionLink({ text: "Call 01472 344244", href: "tel:01472344244" }) }}
+  </section>
+
+  <div class="app-section-break app-section-break--thin-wide"></div>
+  <section class="service-result">
+    <h2 class="nhsuk-heading-m">Your GP surgery</h2>
+    <p>Your GP surgery will ask more questions about your symptoms and give you advice. They may prescribe medicine, or refer you to local services.</p>
+    <p>GP surgeries offer face to face, telephone or online appointments. You might see a doctor, nurse or pharmacist depending on your needs.</p>
+    <p>Find out <a href="https://www.nhs.uk/nhs-services/gps/how-to-register-with-a-gp-surgery/?id=111Website">how to register with a GP surgery</a> if you do not already have one.</p>
+  </section>
+
+  <div class="app-section-break app-section-break--thin-wide"></div>
+  <section class="service-result">
+    <h2 class="nhsuk-heading-m">Urgent treatment centre</h2>
+    <p>Norfolk Urgent Treatment Centre</p>
+    <details class="nhsuk-details">
+      <summary class="nhsuk-details__summary"><span class="nhsuk-details__summary-text">How can an urgent treatment centre help?</span></summary>
+      <div class="nhsuk-details__text">An urgent treatment centre can treat problems that need attention today but are not life threatening.</div>
+    </details>
+    <p>Open today: 24 hours</p>
+    <p>3.4 miles away</p>
+    <p>Book an arrival time before you go.</p>
+    {{ actionLink({ text: "Go to this service", href: "#" }) }}
+  </section>
+
+  <div class="app-section-break app-section-break--thin-wide"></div>
+  <details class="nhsuk-details">
+    <summary class="nhsuk-details__summary"><span class="nhsuk-details__summary-text">Why are these services recommended?</span></summary>
+    <div class="nhsuk-details__text"><p>These services can assess eye problems that need help today.</p></div>
+  </details>
+  <details class="nhsuk-details">
+    <summary class="nhsuk-details__summary"><span class="nhsuk-details__summary-text">What to do if you feel worse</span></summary>
+    <div class="nhsuk-details__text"><p>If your symptoms get worse, or you lose your sight, call 999 or go to A&amp;E.</p></div>
+  </details>
+  <details class="nhsuk-details">
+    <summary class="nhsuk-details__summary"><span class="nhsuk-details__summary-text">Does this page make sense?</span></summary>
+    <div class="nhsuk-details__text"><p>Tell us how we can improve this page.</p></div>
+  </details>
+{% endblock %}

@@ -1,0 +1,71 @@
+{% extends "page-template.html" %}
+
+{% set pageName = question.text %}
+{% set noPageHeading = true %}
+{% set sleepGuide = { age: "enter 55", menopause: "select “None of these”", duration: "select “2 to 6 weeks”", activities: "select “I’m finding it hard to concentrate or keep up with some daily activities”", interest: "select “Yes”", selfharm: "select “No”" } %}
+{% set prototypeGuide = "Sleep and menopause journey: " + sleepGuide[step] + "." %}
+
+{% block beforeContent %}
+  {{ backLink({
+    href: "javascript:history.back()",
+    text: "Back"
+  }) }}
+{% endblock %}
+
+{% block pageContent %}
+  {% from "nhsuk/components/button/macro.njk" import button %}
+  {% from "nhsuk/components/radios/macro.njk" import radios %}
+  {% from "nhsuk/components/checkboxes/macro.njk" import checkboxes %}
+  {% from "nhsuk/components/input/macro.njk" import input %}
+
+  <form action="/triage/sleep" method="post" novalidate>
+    <input type="hidden" name="_state" value="{{ stateJson }}">
+    <input type="hidden" name="_step" value="{{ step }}">
+
+    {% set legend = { text: question.text, classes: "nhsuk-fieldset__legend--l", isPageHeading: true } %}
+    {% set errorMessage = { text: error } if error else undefined %}
+
+    {% if question.type == "age" %}
+      {{ input({
+        id: "answer",
+        name: "_answer",
+        label: { text: question.text, classes: "nhsuk-label--l", isPageHeading: true },
+        hint: { text: "Enter your age in years" },
+        classes: "nhsuk-input--width-3",
+        inputmode: "numeric",
+        spellcheck: false,
+        value: value,
+        errorMessage: errorMessage
+      }) }}
+    {% elif question.type == "checkboxes" %}
+      {% set items = [] %}
+      {% for option in question.options %}
+        {% set items = (items.push({ value: option, text: option }), items) %}
+      {% endfor %}
+      {% set items = (items.push({ divider: "or" }), items) %}
+      {% set items = (items.push({ value: question.noneOption, text: question.noneOption, behaviour: "exclusive" }), items) %}
+      {{ checkboxes({
+        idPrefix: "answer",
+        name: "_answer",
+        fieldset: { legend: legend },
+        hint: { text: question.hint },
+        errorMessage: errorMessage,
+        items: items
+      }) }}
+    {% else %}
+      {% set items = [] %}
+      {% for option in question.options %}
+        {% set items = (items.push({ value: option, text: option }), items) %}
+      {% endfor %}
+      {{ radios({
+        idPrefix: "answer",
+        name: "_answer",
+        fieldset: { legend: legend },
+        errorMessage: errorMessage,
+        items: items
+      }) }}
+    {% endif %}
+
+    {{ button({ text: "Continue" }) }}
+  </form>
+{% endblock %}

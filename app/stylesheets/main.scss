@@ -544,3 +544,93 @@ body:has(.page-template__full-width--pink) {
     padding: 12px;
   }
 }
+
+.question-callout {
+  background-color: #fff;
+  border-left: 4px solid #4c6272;
+  color: #212b32;
+  margin-bottom: 24px;
+  padding: 24px;
+}
+
+.service-priority {
+  background-color: #fff;
+  border-top: 4px solid #ffb81c;
+  font-size: 1.1875rem;
+  line-height: 1.5;
+  margin-bottom: 24px;
+  padding: 24px;
+}
+
+.service-divider {
+  border: 0;
+  border-top: 1px solid #d8dde0;
+  margin: 24px 0;
+}
+
+.service-result__link {
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.service-result__icon {
+  background-color: #007f3b;
+  border-radius: 50%;
+  color: #fff;
+  display: inline-block;
+  height: 24px;
+  line-height: 24px;
+  margin-right: 8px;
+  text-align: center;
+  width: 24px;
+}
+
+.app-section-break--thin-wide {
+  border-bottom: 2px solid #d8dde0;
+  width: auto;
+}
+
+.service-result a.nhsuk-action-link {
+  margin-bottom: 0 !important;
+}
+
+.nhsuk-button {
+  margin-top: 16px;
+}
+
+.homepage-choice-buttons .nhsuk-button {
+  margin-top: 0;
+}
+
+.check-symptoms__actions .nhsuk-button,
+.check-symptoms-form .nhsuk-button {
+  margin-top: 0;
+}
+
+.nhsuk-fieldset__legend--l,
+.nhsuk-label--l {
+  margin-bottom: 32px;
+}
+
+.prototype-guide-bar {
+  background-color: #fff;
+  border-bottom: 1px dashed #4c6272;
+  font-size: 16px;
+  padding: 12px 0;
+}
+
+.what-to-do-next .nhsuk-card,
+.what-to-do-next .what-to-do-next__recommended {
+  margin-bottom: 28px;
+}
+
+@media (min-width: 40.0625em) {
+  .what-to-do-next .nhsuk-card,
+  .what-to-do-next .what-to-do-next__recommended {
+    margin-bottom: 32px;
+  }
+}
+
+.what-to-do-next > .nhsuk-card {
+  margin-top: 0;
+}

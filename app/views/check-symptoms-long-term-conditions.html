@@ -1,0 +1,52 @@
+{% extends "page-template.html" %}
+
+{% set pageName = "Do you have any long term health conditions?" %}
+{% set prototypeGuide = "Sleep and menopause journey: select “Skip this question”." if flow == "describe" else "Eye journey: enter “Diabetes and high blood pressure”." %}
+
+{% block beforeContent %}
+  {{ backLink({
+    href: backLinkHref or backUrl or "/triage/search-symptoms",
+    text: "Back"
+  }) }}
+{% endblock %}
+
+{% block pageContent %}
+  {% from "nhsuk/components/button/macro.njk" import button %}
+  {% from "nhsuk/components/textarea/macro.njk" import textarea %}
+
+  <form action="/triage/check-symptoms/long-term-conditions/next" method="post">
+    {% for symptom in selectedSymptoms %}
+      <input type="hidden" name="_selectedSymptoms" value="{{ symptom.id }}">
+    {% endfor %}
+    {% for symptom in reportedSymptoms %}
+      <input type="hidden" name="_reportedSymptoms" value="{{ symptom }}">
+    {% endfor %}
+    {% if reportedContext %}
+      <input type="hidden" name="_reportedContext" value="{{ reportedContext }}">
+    {% endif %}
+    <input type="hidden" name="_backUrl" value="{{ backUrl }}">
+    {% for item in associatedSymptoms %}
+      <input type="hidden" name="_associatedSymptoms" value="{{ item }}">
+    {% endfor %}
+    {% if description %}<input type="hidden" name="_description" value="{{ description }}">{% endif %}
+    {% if flow %}<input type="hidden" name="_flow" value="{{ flow }}">{% endif %}
+
+    <p>For example, diabetes, asthma or heart disease.</p>
+
+    {{ textarea({
+      id: "long-term-conditions",
+      name: "_longTermConditions",
+      label: {
+        text: "Do you have any long term health conditions?",
+        classes: "nhsuk-u-visually-hidden"
+      },
+      rows: 4
+    }) }}
+
+    <div class="check-symptoms__actions">
+      {{ button({ text: "Continue" }) }}
+      <br>
+      <button class="nhsuk-button nhsuk-button--secondary" type="submit" name="_skip" value="skip">Skip this question</button>
+    </div>
+  </form>
+{% endblock %}

@@ -1,0 +1,36 @@
+{% extends "page-template.html" %}
+
+{% set pageName = "Tell us why you’re not sure" %}
+{% set prototypeGuide = "Eye journey: enter “Sanding outside, windy and dusty”." %}
+
+{% block beforeContent %}
+  {{ backLink({
+    href: "javascript:history.back()",
+    text: "Back"
+  }) }}
+{% endblock %}
+
+{% block pageContent %}
+  {% from "nhsuk/components/button/macro.njk" import button %}
+  {% from "nhsuk/components/textarea/macro.njk" import textarea %}
+
+  <form action="/triage/eye" method="post">
+    <input type="hidden" name="_state" value="{{ stateJson }}">
+    <input type="hidden" name="_step" value="injury-detail">
+
+    {{ textarea({
+      id: "injury-detail",
+      name: "_answer",
+      label: {
+        text: "Describe anything that you think may have affected your eye"
+      },
+      rows: 5
+    }) }}
+
+    <div class="check-symptoms__actions">
+      {{ button({ text: "Next", name: "_action", value: "next" }) }}
+      <br>
+      <button class="nhsuk-button nhsuk-button--secondary" type="submit" name="_action" value="skip">Skip this question</button>
+    </div>
+  </form>
+{% endblock %}

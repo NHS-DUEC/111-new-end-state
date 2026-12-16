@@ -1,6 +1,7 @@
 {% extends "page-template.html" %}
 
 {% set pageName = "Search for the symptoms that are bothering you the most" %}
+{% set prototypeGuide = "Eye journey: search for or select “Eye or eyelid problems”." %}
 {% set noPageHeading = true %}
 
 {% block beforeContent %}
@@ -28,7 +29,7 @@
   {% endif %}
 
   <form action="/triage/search-symptoms" method="post" id="symptom-search-form">
-    <h1 class="nhsuk-heading-xl" id="top">{{ pageName }}</h1>
+    <h1 class="nhsuk-heading-l" id="top">{{ pageName }}</h1>
 
       <p>Choose the symptoms that are bothering you the most.</p>
     

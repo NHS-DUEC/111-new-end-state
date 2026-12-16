@@ -56,7 +56,7 @@
  
 
 
-  <form action="/triage/check-symptoms/question" method="post">
+  <form action="{{ nextAction or '/triage/check-symptoms/question' }}" method="post">
     {% for topic in matchedTopics %}
       <input type="hidden" name="_matchedTopics" value="{{ topic.id }}">
     {% endfor %}

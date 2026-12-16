@@ -1,10 +1,11 @@
 {% extends "page-template.html" %}
 
 {% set pageName = "Is there anything else you would like to tell us?" %}
+{% set prototypeGuide = "Sleep and menopause journey: enter “I’ve been quite anxious lately and had a low mood.”" if flow == "describe" else "Eye journey: enter “I’m not sure what caused the problem and I’m concerned my eye is getting worse”." %}
 
 {% block beforeContent %}
   {{ backLink({
-    href: backUrl or "/triage/symptom-summary/next",
+    href: "javascript:history.back()",
     text: "Back"
   }) }}
 {% endblock %}
@@ -20,11 +21,20 @@
     {% for symptom in reportedSymptoms %}
       <input type="hidden" name="_reportedSymptoms" value="{{ symptom }}">
     {% endfor %}
+    <input type="hidden" name="_backUrl" value="{{ backUrl }}">
+    {% for item in associatedSymptoms %}
+      <input type="hidden" name="_associatedSymptoms" value="{{ item }}">
+    {% endfor %}
+    {% if description %}<input type="hidden" name="_description" value="{{ description }}">{% endif %}
+    {% if flow %}<input type="hidden" name="_flow" value="{{ flow }}">{% endif %}
+    {% if longTermConditions %}
+      <input type="hidden" name="_longTermConditions" value="{{ longTermConditions }}">
+    {% endif %}
     {% if reportedContext %}
       <input type="hidden" name="_reportedContext" value="{{ reportedContext }}">
     {% endif %}
 
-    <p>For example, do you have any long term health conditions?</p>
+    <p>For example, how long you have had your symptoms or anything you have already tried.</p>
 
     {{ textarea({
       id: "additional-information",
