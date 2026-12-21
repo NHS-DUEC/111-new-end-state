@@ -2,6 +2,7 @@
 
 {% set pageName = "Services that can help" %}
 {% set pageHeadingClass = "nhsuk-heading-xl" %}
+{% set prototypeGuide = "These are example services, not live local results." %}
 
 {% block beforeContent %}
   {{ backLink({
@@ -12,10 +13,17 @@
 
 {% block pageContent %}
   {% from "nhsuk/components/card/macro.njk" import card %}
-  <div class="service-priority">Get help within the next few days</div>
-
-  <p>Showing <b>2</b> services available in NR2 3PB.<br>
-  <a href="#">Change my location</a></p>
+  {% if stateJson %}
+    <form action="/triage/sleep/postcode" method="post">
+      <input type="hidden" name="_state" value="{{ stateJson }}">
+      <input type="hidden" name="_postcode" value="{{ postcode }}">
+      <p>Showing <b>2</b> example services for {{ postcode }}.<br>
+      <button class="nhsuk-link" type="submit">Change my location</button></p>
+    </form>
+  {% else %}
+    <p>Showing <b>2</b> example services for {{ postcode }}.<br>
+    <a href="/triage/sleep/postcode">Change my location</a></p>
+  {% endif %}
 
   <div class="app-section-break app-section-break--thin-wide"></div>
   <section class="service-result">
@@ -33,25 +41,6 @@
     <p>Find out <a href="https://www.nhs.uk/nhs-services/gps/how-to-register-with-a-gp-surgery/?id=111Website">how to register with a GP surgery</a> if you do not already have one.</p>
   </section>
 
-    <div class="app-section-break"></div>
-  <h3>Support and advice</h3>
-  <section class="service-result">
-    <p>Anyone over the age of 18 can self-refer to <a href="https://www.nhs.uk/mental-health/talking-therapies-medicine-treatments/talking-therapies-and-counselling/nhs-talking-therapies/" target="_blank" rel="noopener noreferrer">NHS talking therapies services</a> for common mental health issues like stress, anxiety or depression.</p>
-    <p>These services can also help:</p>
-    <ul>
-      <li><a href="https://www.mind.org.uk/">Mind</a> provides a range of support</li>
-      <li><a href="https://giveusashout.org/">SHOUT</a> for help by text on mobiles</li>
-      <li><a href="https://www.samaritans.org/">Samaritans</a> by phone or webchat</li>
-      <li><a href="https://www.mindout.org.uk/">Mindout</a> for LGBTQ communities</li>
-    </ul>
-  </section>
-   <div class="app-section-break app-section-break--thin-wide"></div>
-  
-  {{ card({
-    heading: { text: "View care advice about your symptoms", level: 3 },
-    description: { text: "There is information about your symptoms on the NHS website." },
-    href: "/triage/sleep/advice",
-    clickable: true,
-    variant: "secondary"
-  }) }}
+  <div class="app-section-break app-section-break--thin-wide"></div>
+  {% include "sleep-outcome-return.html" %}
 {% endblock %}

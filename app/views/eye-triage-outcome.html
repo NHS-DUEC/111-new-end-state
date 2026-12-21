@@ -1,7 +1,7 @@
 {% extends "page-template.html" %}
 
 {% set pageName = "Get help today" %}
-{% set prototypeGuide = "Select See services that can help." %}
+{% set prototypeGuide = "Explore the numbered steps, then select an option." %}
 {% set pageHeadingClass = "nhsuk-heading-xl" %}
 
 {% block beforeContent %}
@@ -12,14 +12,34 @@
 {% endblock %}
 
 {% block pageContent %}
-  {% from "nhsuk/components/button/macro.njk" import button %}
-
   {% for paragraph in paragraphs %}
     <p>{{ paragraph }}</p>
   {% endfor %}
 
-  <form action="/triage/eye/services" method="post">
-    <input type="hidden" name="_state" value="{{ stateJson }}">
-    {{ button({ text: "See services that can help" }) }}
-  </form>
+  <div class="app-section-break"></div>
+  <h2>How to get help</h2>
+
+  <ol class="app-numbered-steps">
+    <li class="app-numbered-steps__item">
+      <div class="app-numbered-steps__content">
+        <form action="/triage/eye/postcode" method="post">
+          <input type="hidden" name="_state" value="{{ stateJson }}">
+          <h3 class="app-numbered-steps__heading"><button class="nhsuk-link" type="submit">Contact a local service</button></h3>
+          <p class="app-numbered-steps__hint">Find services that can help with your symptoms.</p>
+        </form>
+      </div>
+    </li>
+    <li class="app-numbered-steps__item">
+      <div class="app-numbered-steps__content">
+        <form action="/triage/eye/advice" method="post">
+          <input type="hidden" name="_state" value="{{ stateJson }}">
+          <h3 class="app-numbered-steps__heading"><button class="nhsuk-link" type="submit">Self-care advice on the NHS website</button></h3>
+          <p class="app-numbered-steps__hint">Read about your eye symptoms on the NHS website.</p>
+        </form>
+      </div>
+    </li>
+  </ol>
+
+  {% set challengeAction = "/triage/eye/challenge" %}
+  {% include "triage-cannot-follow-advice.html" %}
 {% endblock %}

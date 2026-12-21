@@ -1,0 +1,52 @@
+{% extends "page-template.html" %}
+
+{% set pageName = "Get help within the next few days" %}
+{% set prototypeGuide = "Example sleep journey: explore the numbered steps, then select an option." if isSleepExample else "Explore the numbered steps, then select an option." %}
+{% set pageHeadingClass = "nhsuk-heading-xl" %}
+
+{% block beforeContent %}
+  {{ backLink({
+    href: "javascript:history.back()",
+    text: "Back"
+  }) }}
+{% endblock %}
+
+{% block pageContent %}
+  <p>Your answers suggest that low mood may be affecting your sleep and wellbeing.</p>
+  <p>Although sleep difficulties can have several causes, including menopause, we have not identified other common menopause symptoms from the information you’ve provided.</p>
+
+  <div class="app-section-break"></div>
+  <h2>How to get help</h2>
+
+  <ol class="app-numbered-steps">
+    <li class="app-numbered-steps__item">
+      <div class="app-numbered-steps__content">
+        <form action="/triage/sleep/postcode" method="post">
+          <input type="hidden" name="_state" value="{{ stateJson }}">
+          <h3 class="app-numbered-steps__heading"><button class="nhsuk-link" type="submit">Contact a local service</button></h3>
+          <p class="app-numbered-steps__hint">Tell us where you want to get help and we will find services that can help with your symptoms.</p>
+        </form>
+      </div>
+    </li>
+    <li class="app-numbered-steps__item">
+      <div class="app-numbered-steps__content">
+        <form action="/triage/sleep/support" method="post">
+          <input type="hidden" name="_state" value="{{ stateJson }}">
+          <h3 class="app-numbered-steps__heading"><button class="nhsuk-link" type="submit">Support and advice</button></h3>
+          <p class="app-numbered-steps__hint">Find mental health support you can contact straight away.</p>
+        </form>
+      </div>
+    </li>
+    <li class="app-numbered-steps__item">
+      <div class="app-numbered-steps__content">
+        <form action="/triage/sleep/advice" method="post">
+          <input type="hidden" name="_state" value="{{ stateJson }}">
+          <h3 class="app-numbered-steps__heading"><button class="nhsuk-link" type="submit">Self-care advice on the NHS website</button></h3>
+          <p class="app-numbered-steps__hint">Whilst you wait to be seen, you can read about your symptoms on the NHS website.</p>
+        </form>
+      </div>
+    </li>
+  </ol>
+  {% set challengeAction = "/triage/sleep/challenge" %}
+  {% include "triage-cannot-follow-advice.html" %}
+{% endblock %}

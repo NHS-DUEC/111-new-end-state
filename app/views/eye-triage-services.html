@@ -2,6 +2,7 @@
 
 {% set pageName = "Services that can help" %}
 {% set pageHeadingClass = "nhsuk-heading-xl" %}
+{% set prototypeGuide = "These are example services, not live local results." %}
 
 {% block beforeContent %}
   {{ backLink({
@@ -13,8 +14,12 @@
 {% block pageContent %}
   <div class="service-priority">Get help today</div>
 
-  <p>Showing <b>3</b> services available in NR2 3PB.<br>
-  <a href="#">Change my location</a></p>
+  <form action="/triage/eye/postcode" method="post">
+    <input type="hidden" name="_state" value="{{ stateJson }}">
+    <input type="hidden" name="postcode" value="{{ postcode }}">
+    <p>Showing <b>3</b> example services for {{ postcode }}.<br>
+    <button class="nhsuk-link" type="submit">Change my location</button></p>
+  </form>
 
   <div class="app-section-break app-section-break--thin-wide"></div>
   <section class="service-result">
@@ -60,8 +65,8 @@
     <summary class="nhsuk-details__summary"><span class="nhsuk-details__summary-text">What to do if you feel worse</span></summary>
     <div class="nhsuk-details__text"><p>If your symptoms get worse, or you lose your sight, call 999 or go to A&amp;E.</p></div>
   </details>
-  <details class="nhsuk-details">
-    <summary class="nhsuk-details__summary"><span class="nhsuk-details__summary-text">Does this page make sense?</span></summary>
-    <div class="nhsuk-details__text"><p>Tell us how we can improve this page.</p></div>
-  </details>
+  <form action="/triage/eye/outcome" method="post">
+    <input type="hidden" name="_state" value="{{ stateJson }}">
+    <button class="nhsuk-button nhsuk-button--secondary" type="submit">Back to your advice</button>
+  </form>
 {% endblock %}

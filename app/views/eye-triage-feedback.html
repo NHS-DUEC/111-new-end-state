@@ -1,0 +1,43 @@
+{% extends "page-template.html" %}
+
+{% set pageName = "Feedback not sent" if submitted else "Tell us why you cannot follow the advice" %}
+
+{% block beforeContent %}
+  {{ backLink({
+    href: "javascript:history.back()",
+    text: "Back"
+  }) }}
+{% endblock %}
+
+{% block pageContent %}
+  {% from "nhsuk/components/textarea/macro.njk" import textarea %}
+
+  {% if submitted %}
+    <p>This is a prototype. Your feedback was not saved or sent to a feedback team.</p>
+  {% else %}
+    <p>This is a prototype. Your feedback will not be saved or sent to a feedback team.</p>
+    <p>Do not include personal or medical information.</p>
+    <form action="{{ feedbackSubmitUrl or '/triage/eye/feedback/submit' }}" method="post" novalidate>
+      <input type="hidden" name="_state" value="{{ stateJson }}">
+      <div class="symptom-description-field">
+        {{ textarea({
+          id: "eye-feedback",
+          name: "_feedback",
+          label: { text: "Why can you not follow the advice?", classes: "nhsuk-label--m" },
+          value: feedback,
+          rows: 5,
+          attributes: { maxlength: 2000 },
+          errorMessage: { text: error } if error
+        }) }}
+        {% include "voice-input-controls.html" %}
+      </div>
+      <p class="voice-input-status nhsuk-u-visually-hidden" role="status" aria-live="polite"></p>
+      <button class="nhsuk-button" type="submit">Submit feedback</button>
+    </form>
+  {% endif %}
+
+  <form action="{{ feedbackReturnUrl or '/triage/eye/outcome' }}" method="post">
+    <input type="hidden" name="_state" value="{{ stateJson }}">
+    <button class="nhsuk-button nhsuk-button--secondary" type="submit">Back to your advice</button>
+  </form>
+{% endblock %}

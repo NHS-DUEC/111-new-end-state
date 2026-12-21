@@ -37,5 +37,15 @@
     variant: "secondary"
   }) }}
 
-  <a class="nhsuk-button nhsuk-button--secondary" href="/triage/sleep/advice/send" role="button" draggable="false">Send these links to my phone or email</a>
+  <div class="sleep-advice-actions">
+    {% if stateJson %}
+      <form action="/triage/sleep/advice/send/start" method="post">
+        <input type="hidden" name="_state" value="{{ stateJson }}">
+        <button class="nhsuk-button nhsuk-button--secondary" type="submit">Send these links to my phone or email</button>
+      </form>
+    {% else %}
+      <a class="nhsuk-button nhsuk-button--secondary" href="/triage/sleep/advice/send" role="button" draggable="false">Send these links to my phone or email</a>
+    {% endif %}
+    {% include "sleep-outcome-return.html" %}
+  </div>
 {% endblock %}

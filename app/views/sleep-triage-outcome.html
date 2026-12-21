@@ -17,8 +17,32 @@
   <p>Your answers suggest that low mood may be affecting your sleep and wellbeing.</p>
   <p>Although sleep difficulties can have several causes, including menopause, we have not identified other common menopause symptoms from the information you’ve provided.</p>
 
-  <form action="/triage/sleep/services" method="post">
+   <div class="app-section-break"></div>
+  <h2>How to get help</h2>
+
+  <!---<p>We found 4 services that can help with your symptoms.</p>
+
+   <form action="/triage/sleep/services" method="post">
     <input type="hidden" name="_state" value="{{ stateJson }}">
     {{ button({ text: "See services that can help" }) }}
-  </form>
+  </form>--->
+
+   {{ card({
+    heading: { text: "Contact a service", level: 4 },
+    description: { text: "Tell us where you want to get help and we will find services that can help with your symptoms." },
+    href: "/sleep-triage-services",
+    clickable: true,
+    variant: "primary"
+  }) }}
+
+     {{ card({
+    heading: { text: "Self-care advice on the NHS website", level: 4 },
+    description: { text: "Whilst you wait to be seen, you can read about your symptoms on the NHS website." },
+    href: "/triage/sleep/advice",
+    clickable: true,
+    variant: "primary"
+  }) }}
+
+  {% set challengeAction = "/triage/sleep/challenge" %}
+  {% include "triage-cannot-follow-advice.html" %}
 {% endblock %}

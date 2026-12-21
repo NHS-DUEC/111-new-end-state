@@ -17,9 +17,19 @@
 
   {% if sent %}
     <p>We have sent the links to {{ destination }}.</p>
-    <p><a href="/triage/sleep/advice">Back to care advice</a></p>
+    {% if stateJson %}
+      <form action="/triage/sleep/advice" method="post">
+        <input type="hidden" name="_state" value="{{ stateJson }}">
+        <p><button class="nhsuk-link" type="submit">Back to care advice</button></p>
+      </form>
+    {% else %}
+      <p><a href="/triage/sleep/advice">Back to care advice</a></p>
+    {% endif %}
   {% else %}
     <form action="/triage/sleep/advice/send" method="post" novalidate>
+      {% if stateJson %}
+        <input type="hidden" name="_state" value="{{ stateJson }}">
+      {% endif %}
       {% set phoneHtml %}
         {{ input({ id: "phone", name: "phone", label: { text: "Mobile phone number" }, type: "tel", autocomplete: "tel", classes: "nhsuk-input--width-20", value: phone, errorMessage: { text: error } if error and method == "phone" }) }}
       {% endset %}

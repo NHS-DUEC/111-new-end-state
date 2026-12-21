@@ -1,0 +1,27 @@
+{% extends "page-template.html" %}
+
+{% set pageName = "Support and advice" %}
+
+{% block beforeContent %}
+  {{ backLink({
+    href: "javascript:history.back()",
+    text: "Back"
+  }) }}
+{% endblock %}
+
+{% block pageContent %}
+  <h2 class="nhsuk-heading-m">Talking therapies</h2>
+  <p>Anyone over the age of 18 can self-refer to <a href="https://www.nhs.uk/mental-health/talking-therapies-medicine-treatments/talking-therapies-and-counselling/nhs-talking-therapies/" target="_blank" rel="noopener noreferrer">NHS talking therapies services</a> for common mental health issues like stress, anxiety or depression.</p>
+
+  <div class="app-section-break app-section-break--thin-wide"></div>
+  <h2 class="nhsuk-heading-m">Charities</h2>
+  <ul>
+    <li><a href="https://www.mind.org.uk/">Mind</a> provides a range of support</li>
+    <li><a href="https://giveusashout.org/">SHOUT</a> for help by text on mobiles</li>
+    <li><a href="https://www.samaritans.org/">Samaritans</a> by phone or webchat</li>
+    <li><a href="https://www.mindout.org.uk/">Mindout</a> for LGBTQ communities</li>
+  </ul>
+
+  <div class="app-section-break app-section-break--thin-wide"></div>
+  {% include "sleep-outcome-return.html" %}
+{% endblock %}

@@ -1,0 +1,37 @@
+{% extends "page-template.html" %}
+
+{% set pageName = "Care advice about your symptoms" %}
+
+{% block beforeContent %}
+  {{ backLink({
+    href: "javascript:history.back()",
+    text: "Back"
+  }) }}
+{% endblock %}
+
+{% block pageContent %}
+  {% from "nhsuk/components/card/macro.njk" import card %}
+
+  <p>There is information about eye symptoms on the NHS website. These are possible causes of your symptoms, not a diagnosis.</p>
+  <p>Follow the advice to get help today. This information does not replace an assessment.</p>
+
+  {{ card({
+    heading: { text: "Red eye", level: 2, size: "m" },
+    description: { text: "Find out about possible causes, looking after your eye and when to seek help." },
+    href: "https://www.nhs.uk/symptoms/red-eye/",
+    clickable: true,
+    variant: "secondary"
+  }) }}
+  {{ card({
+    heading: { text: "Conjunctivitis", level: 2, size: "m" },
+    description: { text: "Find out about symptoms, cleaning sticky eyes and preventing infection spreading." },
+    href: "https://www.nhs.uk/conditions/conjunctivitis/",
+    clickable: true,
+    variant: "secondary"
+  }) }}
+
+  <form action="/triage/eye/outcome" method="post">
+    <input type="hidden" name="_state" value="{{ stateJson }}">
+    <button class="nhsuk-button nhsuk-button--secondary" type="submit">Back to your advice</button>
+  </form>
+{% endblock %}

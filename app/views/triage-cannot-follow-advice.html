@@ -1,0 +1,32 @@
+{% from "nhsuk/components/radios/macro.njk" import radios %}
+
+<hr class="nhsuk-section-break nhsuk-section-break--visible nhsuk-u-margin-top-5 nhsuk-u-margin-bottom-5">
+<details class="nhsuk-details"{% if challengeError %} open{% endif %}>
+  <summary class="nhsuk-details__summary"><span class="nhsuk-details__summary-text">What to do if you cannot follow the advice</span></summary>
+  <div class="nhsuk-details__text">
+    <p>We based this advice on the information you told us.</p>
+    {% if triageSymptoms.length %}
+      <p>You told us you have:</p>
+      <ul>
+        {% for symptom in triageSymptoms %}
+          <li>{{ symptom | lower }}</li>
+        {% endfor %}
+      </ul>
+    {% endif %}
+    <form action="{{ challengeAction }}" method="post" novalidate>
+      <input type="hidden" name="_state" value="{{ stateJson }}">
+      {{ radios({
+        idPrefix: "challenge-action",
+        name: "_challengeAction",
+        fieldset: { legend: { text: "If you cannot follow the advice you can:", classes: "nhsuk-fieldset__legend--m" } },
+        errorMessage: { text: challengeError } if challengeError,
+        items: [
+          { value: "review", text: "Start the questions for those symptoms again" },
+          { value: "restart", text: "Try again with new symptoms" },
+          { value: "feedback", text: "Tell us why you cannot follow the advice", hint: { text: "We will use this feedback to improve the service." } }
+        ]
+      }) }}
+      <button class="nhsuk-button" type="submit">Continue</button>
+    </form>
+  </div>
+</details>

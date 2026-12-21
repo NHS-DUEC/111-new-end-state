@@ -40,10 +40,10 @@
     {% elif question.type == "checkboxes" %}
       {% set items = [] %}
       {% for option in question.options %}
-        {% set items = (items.push({ value: option, text: option }), items) %}
+        {% set items = (items.push({ value: option, text: option, checked: option in (value or []) }), items) %}
       {% endfor %}
       {% set items = (items.push({ divider: "or" }), items) %}
-      {% set items = (items.push({ value: question.noneOption, text: question.noneOption, behaviour: "exclusive" }), items) %}
+      {% set items = (items.push({ value: question.noneOption, text: question.noneOption, behaviour: "exclusive", checked: question.noneOption in (value or []) }), items) %}
       {{ checkboxes({
         idPrefix: "answer",
         name: "_answer",
@@ -55,7 +55,7 @@
     {% else %}
       {% set items = [] %}
       {% for option in question.options %}
-        {% set items = (items.push({ value: option, text: option }), items) %}
+        {% set items = (items.push({ value: option, text: option, checked: option == value }), items) %}
       {% endfor %}
       {{ radios({
         idPrefix: "answer",

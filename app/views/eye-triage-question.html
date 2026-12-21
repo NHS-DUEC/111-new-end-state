@@ -22,7 +22,7 @@
 
     {% set items = [] %}
     {% for option in question.options %}
-      {% set items = (items.push({ value: option, text: option }), items) %}
+      {% set items = (items.push({ value: option, text: option, checked: option == answer }), items) %}
     {% endfor %}
 
     {{ radios({

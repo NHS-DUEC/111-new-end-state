@@ -1,0 +1,41 @@
+{% extends "page-template.html" %}
+
+{% set pageName = "What is your postcode?" %}
+{% set noPageHeading = true %}
+
+{% block beforeContent %}
+  {{ backLink({
+    href: "javascript:history.back()",
+    text: "Back"
+  }) }}
+{% endblock %}
+
+{% block pageContent %}
+  {% from "nhsuk/components/button/macro.njk" import button %}
+  {% from "nhsuk/components/input/macro.njk" import input %}
+
+  <form action="{{ postcodeAction or '/triage/sleep/postcode' }}" method="post" novalidate>
+    {% if stateJson %}
+      <input type="hidden" name="_state" value="{{ stateJson }}">
+    {% endif %}
+    {{ input({
+      id: "postcode",
+      name: "postcode",
+      label: { text: "What is your postcode?", classes: "nhsuk-label--l", isPageHeading: true },
+      hint: { text: postcodeHint or "We will use this to find services near you." },
+      classes: "nhsuk-input--width-10",
+      autocomplete: "postal-code",
+      spellcheck: false,
+      value: value,
+      errorMessage: { text: error } if error
+    }) }}
+    {{ button({ text: "Find services" }) }}
+  </form>
+
+  {% if stateJson %}
+    <form action="{{ postcodeReturnUrl or '/triage/eye/outcome' }}" method="post">
+      <input type="hidden" name="_state" value="{{ stateJson }}">
+      <button class="nhsuk-button nhsuk-button--secondary" type="submit">Back to your advice</button>
+    </form>
+  {% endif %}
+{% endblock %}

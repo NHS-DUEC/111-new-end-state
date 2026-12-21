@@ -1,0 +1,8 @@
+{% if stateJson %}
+  <form action="/triage/sleep/outcome" method="post">
+    <input type="hidden" name="_state" value="{{ stateJson }}">
+    <button class="nhsuk-button nhsuk-button--secondary" type="submit">Back to your advice</button>
+  </form>
+{% else %}
+  <a class="nhsuk-button nhsuk-button--secondary" href="/triage/sleep/outcome-steps" role="button" draggable="false">Back to your advice</a>
+{% endif %}
