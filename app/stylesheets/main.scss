@@ -447,7 +447,6 @@ body:has(.page-template__full-width--pink) {
 }
 
 .symptom-selection-card {
-  background-color: #fff;
   border: 2px solid #d8e6ef;
   border-radius: 4px;
   cursor: pointer;
@@ -510,6 +509,7 @@ body:has(.page-template__full-width--pink) {
 }
 
 .symptom-selection-entry__input:checked + .symptom-selection-card {
+  background-color: #fff;
   border-color: #005eb8;
 }
 
