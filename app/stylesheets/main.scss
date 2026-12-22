@@ -447,12 +447,13 @@ body:has(.page-template__full-width--pink) {
 }
 
 .symptom-selection-card {
-  border: 2px solid #d8dde0;
+  background-color: #fff;
+  border: 2px solid #d8e6ef;
   border-radius: 4px;
   cursor: pointer;
   display: block;
   margin: 0;
-  overflow: hidden;
+  position: relative;
 }
 
 .symptom-selection-entry__input:not(:checked) + .symptom-selection-card:hover {
@@ -461,13 +462,12 @@ body:has(.page-template__full-width--pink) {
 }
 
 .symptom-selection-entry__input:not(:checked) + .symptom-selection-card:hover .symptom-selection-card__action {
-  background-color: #d9e7f4;
   border-color: #005eb8;
 }
 
 .symptom-selection-card__content {
   display: block;
-  padding: 12px;
+  padding: 16px 56px 16px 16px;
 }
 
 .symptom-selection-card__title {
@@ -484,25 +484,33 @@ body:has(.page-template__full-width--pink) {
 }
 
 .symptom-selection-card__action {
-  border-top: 2px solid #d8dde0;
+  border-top: 2px solid #d8e6ef;
+  border-radius: 0 0 2px 2px;
   color: #005eb8;
   display: block;
   font-size: 16px;
   font-weight: 600;
-  padding: 8px 12px;
+  padding: 8px 16px;
 }
 
 .symptom-selection-card__selected {
   display: none;
 }
 
-.symptom-selection-entry__input:checked + .symptom-selection-card {
-  background-color: #fff;
-  border-color: #005eb8;
+.symptom-selection-card::before {
+  border: 2px solid #768692;
+  border-radius: 50%;
+  box-sizing: border-box;
+  content: "";
+  height: 24px;
+  position: absolute;
+  right: 16px;
+  top: 16px;
+  width: 24px;
 }
 
-.symptom-selection-entry__input:checked + .symptom-selection-card .symptom-selection-card__content {
-  background-color: #fff;
+.symptom-selection-entry__input:checked + .symptom-selection-card {
+  border-color: #005eb8;
 }
 
 .symptom-selection-entry__input:checked + .symptom-selection-card .symptom-selection-card__action {
@@ -519,6 +527,23 @@ body:has(.page-template__full-width--pink) {
   display: inline;
 }
 
+.symptom-selection-entry__input:checked + .symptom-selection-card::before {
+  background-color: #005eb8;
+  border-color: #005eb8;
+}
+
+.symptom-selection-entry__input:checked + .symptom-selection-card::after {
+  border-bottom: 2px solid #fff;
+  border-right: 2px solid #fff;
+  content: "";
+  height: 11px;
+  position: absolute;
+  right: 25px;
+  top: 21px;
+  transform: rotate(45deg);
+  width: 6px;
+}
+
 .symptom-selection-entry__input:focus-visible + .symptom-selection-card {
   background-color: #ffeb3b;
   border-color: #212b32;
@@ -532,6 +557,23 @@ body:has(.page-template__full-width--pink) {
   background-color: #ffeb3b;
   border-color: #212b32;
   color: #212b32;
+}
+
+@media (forced-colors: active) {
+  .symptom-selection-card::before {
+    border-color: CanvasText;
+  }
+
+  .symptom-selection-entry__input:checked + .symptom-selection-card::before {
+    background-color: Highlight;
+    border-color: Highlight;
+    forced-color-adjust: none;
+  }
+
+  .symptom-selection-entry__input:checked + .symptom-selection-card::after {
+    border-color: HighlightText;
+    forced-color-adjust: none;
+  }
 }
 
 .symptom-selection-back-to-top {

@@ -374,7 +374,6 @@ if (symptomSearchForm instanceof HTMLFormElement &&
           selectedTopics.delete(topic.id)
         }
         renderSelectedSymptoms()
-        renderSearchResults()
       })
 
       label.className = 'symptom-selection-card'
@@ -390,6 +389,7 @@ if (symptomSearchForm instanceof HTMLFormElement &&
         content.append(text)
       })
       action.className = 'symptom-selection-card__action'
+      action.setAttribute('aria-hidden', 'true')
       selectText.className = 'symptom-selection-card__select'
       selectText.textContent = 'Select this symptom'
       selectedText.className = 'symptom-selection-card__selected'
