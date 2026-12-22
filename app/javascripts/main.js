@@ -393,7 +393,7 @@ if (symptomSearchForm instanceof HTMLFormElement &&
       selectText.className = 'symptom-selection-card__select'
       selectText.textContent = 'Select this symptom'
       selectedText.className = 'symptom-selection-card__selected'
-      selectedText.textContent = 'Selected symptom'
+      selectedText.textContent = 'Selected'
       action.append(selectText, selectedText)
       label.append(content, action)
       wrapper.append(input, label)
